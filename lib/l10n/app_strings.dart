@@ -97,6 +97,7 @@ abstract class AppStrings {
   String onlyPlayerMayLook(String name);
   String iAmPlayer(String name);
   String get hide;
+  String get passOn;
 
   // Role reveal
   String get yourRole;

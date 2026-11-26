@@ -124,7 +124,6 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
       ),
       bottom: SlantButton(
         label: s.continueToPlayers,
-        icon: Icons.arrow_forward,
         onPressed: _continue,
       ),
     );

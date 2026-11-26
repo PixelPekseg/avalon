@@ -21,7 +21,7 @@
 - Álló tájolás, telefonra optimalizálva; működjön kis és nagy kijelzőn is.
 
 ## Titkosság (fontos)
-- Titkos információ (szerep, küldetéslap) csak egy „Add át a telefont: X” képernyő és egy megerősítő érintés után jelenhet meg, és egy „Elrejtem” gombbal tűnjön el.
+- Titkos információ (szerep, küldetéslap) csak egy „Add át a telefont: X” képernyő és egy megerősítő érintés után jelenhet meg, és egy „Elrejt” gombbal tűnjön el.
 - A küldetés eredményénél csak a siker/kudarc lapok száma látszódjon, ki melyiket adta, soha.
 
 ## Ellenőrzés

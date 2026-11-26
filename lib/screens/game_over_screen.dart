@@ -90,7 +90,6 @@ class GameOverScreen extends StatelessWidget {
         children: [
           SlantButton(
             label: s.playAgain,
-            icon: Icons.replay,
             onPressed: () => Navigator.of(context).pushAndRemoveUntil(
               MaterialPageRoute<void>(
                   builder: (_) => const RoleSelectionScreen()),
@@ -99,7 +98,6 @@ class GameOverScreen extends StatelessWidget {
           ),
           SlantButton(
             label: s.mainMenu,
-            icon: Icons.home_outlined,
             primary: false,
             onPressed: () =>
                 Navigator.of(context).popUntil((route) => route.isFirst),

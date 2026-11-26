@@ -234,7 +234,6 @@ class _PlayerNamesScreenState extends State<PlayerNamesScreen> {
         children: [
           SlantButton(
             label: s.startGame,
-            icon: Icons.play_arrow,
             onPressed: error == null && !_starting ? _start : null,
           ),
         ],

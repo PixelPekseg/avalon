@@ -26,7 +26,7 @@ class MissionScreen extends StatelessWidget {
         key: ValueKey('card-${state.currentMissionIndex}-${state.cardsPlayed}'),
         playerName: state.playerNames[player],
         progress: s.cardsProgress(state.cardsPlayed, state.currentTeam.length),
-        secretBuilder: (context) => _CardChooser(
+        secretBuilder: (context, hide) => _CardChooser(
           playerName: state.playerNames[player],
           canFail: game.canPlayFail(player),
         ),
@@ -106,7 +106,6 @@ class _CardChooserState extends State<_CardChooser> {
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
           child: SlantButton(
             label: s.submitCard,
-            icon: Icons.send,
             onPressed: _success == null
                 ? null
                 : () => AppScope.read(context)

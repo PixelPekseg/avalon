@@ -83,7 +83,9 @@ Függőségek:
 Ez kiváltja a „mindenki csukja be a szemét” fázist.
 
 - A képernyőn megjelenik: „Add át a telefont: **Anna**”. Anna megérinti a gombot, és megjelenik a szerepe a tudásával együtt, például „A gonoszok: Béla, Csaba”.
-- Az „Elrejtem” gomb után jön: „Add át: **Dóri**”, és így tovább, amíg mindenki sorra nem került.
+- A szerep alatt két gomb van:
+  - **Elrejt**: visszafordítja a „kártyát”, a telefon ugyanannál a játékosnál marad (újra megnézheti).
+  - **Továbbad**: a következő játékosra lép: „Add át: **Dóri**”, és így tovább, amíg mindenki sorra nem került.
 - Az app a játék elején egyszer véletlenszerű vezérsorrendet sorsol. Ez a játék végéig nem változik, a vezérség ebben a sorrendben megy körbe.
 
 ## 3. Játéktábla

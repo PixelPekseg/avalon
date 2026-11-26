@@ -77,7 +77,6 @@ class _TeamSelectionScreenState extends State<TeamSelectionScreen> {
         children: [
           SlantButton(
             label: s.toVote,
-            icon: Icons.how_to_vote,
             onPressed: ready
                 ? () => AppScope.read(context)
                     .act((g) => g.proposeTeam(_selected.toList()))

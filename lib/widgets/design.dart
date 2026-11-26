@@ -125,14 +125,12 @@ class SlantButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.primary = true,
-    this.icon,
     this.color,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final bool primary;
-  final IconData? icon;
 
   /// Overrides the background of a primary button.
   final Color? color;
@@ -161,22 +159,13 @@ class SlantButton extends StatelessWidget {
               child: Padding(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    if (icon != null) ...[
-                      Icon(icon, size: 18, color: foreground),
-                      const SizedBox(width: 10),
-                    ],
-                    Flexible(
-                      child: Text(
-                        caps(label),
-                        textAlign: TextAlign.center,
-                        style:
-                            AppText.display(15, color: foreground, spacing: 4),
-                      ),
-                    ),
-                  ],
+                child: Center(
+                  widthFactor: 1,
+                  child: Text(
+                    caps(label),
+                    textAlign: TextAlign.center,
+                    style: AppText.display(15, color: foreground, spacing: 4),
+                  ),
                 ),
               ),
             ),

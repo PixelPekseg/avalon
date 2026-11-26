@@ -162,6 +162,8 @@ class EnStrings extends AppStrings {
   String iAmPlayer(String name) => 'I am $name';
   @override
   String get hide => 'Hide';
+  @override
+  String get passOn => 'Pass on';
 
   // Role reveal
   @override
@@ -394,7 +396,7 @@ class EnStrings extends AppStrings {
         RuleSection('Using the app', [
           'Secret information (role, mission card) is only for the player whose '
               'name is on the screen. It appears after tapping the button and '
-              'disappears with “Hide”.',
+              '“Hide” turns it back over, “Pass on” moves to the next player.',
           'After a mission only the number of success and fail cards is shown, '
               'never who played which.',
           '“Undo” reverts the last public step. There is no undo after a '

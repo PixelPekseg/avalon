@@ -71,13 +71,11 @@ class TeamVoteScreen extends StatelessWidget {
         children: [
           SlantButton(
             label: s.teamApproved,
-            icon: Icons.thumb_up,
             onPressed: () =>
                 AppScope.read(context).act((g) => g.recordVote(approved: true)),
           ),
           SlantButton(
             label: s.teamRejected,
-            icon: Icons.thumb_down,
             primary: false,
             onPressed: () => AppScope.read(context)
                 .act((g) => g.recordVote(approved: false)),

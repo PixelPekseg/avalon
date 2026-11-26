@@ -26,17 +26,25 @@ class RoleRevealScreen extends StatelessWidget {
         key: ValueKey('reveal-$player'),
         playerName: state.playerNames[player],
         progress: s.revealProgress(player + 1, state.playerCount),
-        secretBuilder: (context) => _SecretRole(game: game, player: player),
+        secretBuilder: (context, hide) =>
+            _SecretRole(game: game, player: player, onHide: hide),
       ),
     );
   }
 }
 
 class _SecretRole extends StatelessWidget {
-  const _SecretRole({required this.game, required this.player});
+  const _SecretRole({
+    required this.game,
+    required this.player,
+    required this.onHide,
+  });
 
   final Game game;
   final int player;
+
+  /// Turns the role back over; the same player keeps the phone.
+  final VoidCallback onHide;
 
   @override
   Widget build(BuildContext context) {
@@ -135,12 +143,24 @@ class _SecretRole extends StatelessWidget {
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-          child: SlantButton(
-            label: s.hide,
-            primary: false,
-            icon: Icons.visibility_off,
-            onPressed: () =>
-                AppScope.read(context).act((g) => g.finishReveal()),
+          child: Row(
+            children: [
+              Expanded(
+                child: SlantButton(
+                  label: s.hide,
+                  primary: false,
+                  onPressed: onHide,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: SlantButton(
+                  label: s.passOn,
+                  onPressed: () =>
+                      AppScope.read(context).act((g) => g.finishReveal()),
+                ),
+              ),
+            ],
           ),
         ),
       ],

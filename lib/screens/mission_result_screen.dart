@@ -63,7 +63,6 @@ class MissionResultScreen extends StatelessWidget {
       ),
       bottom: SlantButton(
         label: s.next,
-        icon: Icons.arrow_forward,
         onPressed: () =>
             AppScope.read(context).act((g) => g.continueAfterMission()),
       ),

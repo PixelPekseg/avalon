@@ -161,7 +161,9 @@ class HuStrings extends AppStrings {
   @override
   String iAmPlayer(String name) => 'Én vagyok $name';
   @override
-  String get hide => 'Elrejtem';
+  String get hide => 'Elrejt';
+  @override
+  String get passOn => 'Továbbad';
 
   // Role reveal
   @override
@@ -392,7 +394,8 @@ class HuStrings extends AppStrings {
         RuleSection('Az app használata', [
           'A titkos információt (szerep, küldetéslap) mindig csak az nézze, '
               'akinek a nevét a képernyő mutatja. A gomb megérintése után '
-              'jelenik meg, és az „Elrejtem” gombbal tűnik el.',
+              'jelenik meg. Az „Elrejt” visszafordítja, a „Továbbad” a '
+              'következő játékosra lép.',
           'A küldetés után csak a siker és kudarc lapok száma látszik, az '
               'soha, hogy ki melyiket adta.',
           'A „Visszavonás” az utolsó nyilvános lépést vonja vissza. '

@@ -70,7 +70,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(caps(s.roleName(role))), findsOneWidget);
 
+    // "Hide" turns the role back over; the same player keeps the phone.
     await tester.tap(find.text(caps(s.hide)));
+    await tester.pumpAndSettle();
+    expect(find.text(caps(s.roleName(role))), findsNothing);
+    expect(find.text(caps(s.iAmPlayer(first))), findsOneWidget);
+    expect(controller.game!.state.revealIndex, 0);
+
+    // "Pass on" moves to the next player.
+    await tester.tap(find.text(caps(s.iAmPlayer(first))));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(caps(s.passOn)));
     await tester.pumpAndSettle();
     expect(find.text(caps(s.roleName(role))), findsNothing);
     expect(find.text(caps(s.iAmPlayer(controller.game!.state.playerNames[1]))),

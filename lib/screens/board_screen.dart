@@ -80,7 +80,6 @@ class BoardScreen extends StatelessWidget {
       ),
       bottom: SlantButton(
         label: s.proposeTeam,
-        icon: Icons.group_add,
         onPressed: () =>
             AppScope.read(context).act((g) => g.startTeamSelection()),
       ),

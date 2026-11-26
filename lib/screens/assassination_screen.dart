@@ -112,7 +112,6 @@ class _AssassinationScreenState extends State<AssassinationScreen> {
       ),
       bottom: SlantButton(
         label: s.assassinate,
-        icon: Icons.gps_fixed,
         onPressed: _target == null ? null : _confirm,
       ),
     );

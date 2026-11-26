@@ -4,6 +4,11 @@ import '../l10n/app_strings.dart';
 import '../theme/app_theme.dart';
 import 'design.dart';
 
+/// Builds the secret content. Calling [hide] turns the "card" back over to
+/// the "Pass the phone to: X" screen without moving on.
+typedef SecretBuilder = Widget Function(
+    BuildContext context, VoidCallback hide);
+
 /// Guards secret content: first shows "Pass the phone to: X" behind a lattice
 /// veil; the secret is only built after X confirms with a tap.
 ///
@@ -20,8 +25,8 @@ class PassPhoneGate extends StatefulWidget {
   final String playerName;
 
   /// Builds the secret content once the player confirmed. It is responsible
-  /// for its own buttons (including "Hide").
-  final WidgetBuilder secretBuilder;
+  /// for its own buttons (for example "Hide" and "Pass on").
+  final SecretBuilder secretBuilder;
 
   /// Optional progress text, for example "2 / 5".
   final String? progress;
@@ -35,7 +40,10 @@ class _PassPhoneGateState extends State<PassPhoneGate> {
 
   @override
   Widget build(BuildContext context) {
-    if (_revealed) return widget.secretBuilder(context);
+    if (_revealed) {
+      return widget.secretBuilder(
+          context, () => setState(() => _revealed = false));
+    }
 
     final s = AppStrings.of(context);
     return Column(
@@ -94,7 +102,6 @@ class _PassPhoneGateState extends State<PassPhoneGate> {
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
           child: SlantButton(
             label: s.iAmPlayer(widget.playerName),
-            icon: Icons.visibility,
             onPressed: () => setState(() => _revealed = true),
           ),
         ),
