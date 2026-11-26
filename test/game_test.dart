@@ -64,11 +64,15 @@ void main() {
       for (var n = minPlayers; n <= maxPlayers; n++) {
         for (final options in [
           const GameOptions(),
-          const GameOptions(percivalMorgana: true),
-          if (n >= 7) const GameOptions(percivalMorgana: true, mordred: true),
+          const GameOptions(merlinAssassin: false),
+          const GameOptions(merlinAssassin: false, mordred: true),
+          const GameOptions(percival: true),
+          const GameOptions(percival: true, morgana: true),
+          if (n >= 7)
+            const GameOptions(percival: true, morgana: true, mordred: true),
           if (n == 10)
             const GameOptions(
-                percivalMorgana: true, mordred: true, oberon: true),
+                percival: true, morgana: true, mordred: true, oberon: true),
         ]) {
           final game = Game.newGame(
             playerNames: names(n),
@@ -77,10 +81,11 @@ void main() {
           );
           final roles = game.state.roles;
           expect(roles.where((r) => r.isEvil).length, evilCountFor(n));
-          expect(roles.where((r) => r == Role.merlin).length, 1);
-          expect(roles.where((r) => r == Role.assassin).length, 1);
-          expect(roles.contains(Role.percival), options.percivalMorgana);
-          expect(roles.contains(Role.morgana), options.percivalMorgana);
+          final pair = options.merlinAssassin ? 1 : 0;
+          expect(roles.where((r) => r == Role.merlin).length, pair);
+          expect(roles.where((r) => r == Role.assassin).length, pair);
+          expect(roles.contains(Role.percival), options.percival);
+          expect(roles.contains(Role.morgana), options.morgana);
           expect(roles.contains(Role.mordred), options.mordred);
           expect(roles.contains(Role.oberon), options.oberon);
           expect(game.state.leaderOrder.toSet(),
@@ -369,7 +374,7 @@ void main() {
     test('a game in progress survives a JSON round trip, undo included', () {
       final game = Game.newGame(
         playerNames: names(7),
-        options: const GameOptions(percivalMorgana: true, oberon: true),
+        options: const GameOptions(percival: true, morgana: true, oberon: true),
         random: Random(42),
       );
       for (var i = 0; i < 7; i++) {
@@ -393,6 +398,63 @@ void main() {
 
     test('unknown save versions are rejected', () {
       expect(() => Game.fromJson({'version': 999}), throwsFormatException);
+    });
+  });
+
+  group('optional Merlin and Assassin', () {
+    // 0 Servant, 1 Servant, 2 Servant, 3 Minion, 4 Minion
+    Game noMerlinGame() => fixedGame(
+          const [
+            Role.loyalServant,
+            Role.loyalServant,
+            Role.loyalServant,
+            Role.minion,
+            Role.minion,
+          ],
+          options: const GameOptions(merlinAssassin: false),
+        );
+
+    test('three successes win immediately without an Assassin', () {
+      final game = noMerlinGame();
+      playMission(game, [0, 1], [true, true]);
+      playMission(game, [0, 1, 2], [true, true, true]);
+      playMission(game, [1, 2], [true, true]);
+      expect(game.state.phase, GamePhase.gameOver);
+      expect(game.state.winner, Team.good);
+      expect(game.state.endReason, EndReason.threeSuccessfulMissions);
+    });
+
+    test('evil still wins with three failures', () {
+      final game = noMerlinGame();
+      playMission(game, [3, 4], [false, false]);
+      playMission(game, [0, 1, 3], [true, true, false]);
+      playMission(game, [3, 4], [false, true]);
+      expect(game.state.winner, Team.evil);
+    });
+
+    test('dependencies are validated', () {
+      expect(
+          const GameOptions(merlinAssassin: false, percival: true).validate(7),
+          SetupError.percivalWithoutMerlin);
+      expect(const GameOptions(morgana: true).validate(7),
+          SetupError.morganaWithoutPercival);
+      expect(const GameOptions(percival: true).validate(5), isNull);
+    });
+
+    test('copyWith switches off roles whose requirement is gone', () {
+      const all = GameOptions(percival: true, morgana: true);
+      final noMerlin = all.copyWith(merlinAssassin: false);
+      expect(noMerlin.percival, isFalse);
+      expect(noMerlin.morgana, isFalse);
+      expect(all.copyWith(percival: false).morgana, isFalse);
+      expect(const GameOptions().copyWith(morgana: true).morgana, isFalse);
+    });
+
+    test('old saves with the Percival-Morgana pair still load', () {
+      final options = GameOptions.fromJson(
+          {'percivalMorgana': true, 'mordred': false, 'oberon': true});
+      expect(options,
+          const GameOptions(percival: true, morgana: true, oberon: true));
     });
   });
 }

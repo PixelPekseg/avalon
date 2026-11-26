@@ -36,19 +36,19 @@ void main() {
       expect(const GameOptions(mordred: true).validate(5), isNull);
       expect(
         const GameOptions(mordred: true, oberon: true).validate(5),
-        SetupError.tooManyOptionalEvilRoles,
+        SetupError.tooManySpecialEvilRoles,
       );
     });
 
     test('10 players allow all optional evil roles', () {
-      const all =
-          GameOptions(percivalMorgana: true, mordred: true, oberon: true);
+      const all = GameOptions(
+          percival: true, morgana: true, mordred: true, oberon: true);
       expect(all.validate(10), isNull);
-      expect(all.validate(9), SetupError.tooManyOptionalEvilRoles);
+      expect(all.validate(9), SetupError.tooManySpecialEvilRoles);
     });
 
     test('JSON round trip', () {
-      const options = GameOptions(percivalMorgana: true, oberon: true);
+      const options = GameOptions(percival: true, morgana: true, oberon: true);
       expect(GameOptions.fromJson(options.toJson()), options);
     });
   });

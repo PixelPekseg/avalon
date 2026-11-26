@@ -88,16 +88,23 @@ class HuStrings extends AppStrings {
       'Válaszd ki, mely szerepek legyenek a játékban. A többiek egyszerű '
       'jók és gonoszok lesznek.';
   @override
-  String get alwaysInGame => 'Mindig játékban';
+  String get alwaysInGame => 'A többiek';
   @override
   String get optionalRoles => 'Választható szerepek';
   @override
-  String get percivalMorganaNote =>
-      'Percival és Morgana csak együtt vehető be.';
+  String get merlinAssassinPair => 'Merlin és az Orgyilkos';
+  @override
+  String get merlinAssassinNote =>
+      'Csak együtt vehetők be. Nélkülük nincs merénylet: három sikeres '
+      'küldetés után a jók nyernek.';
+  @override
+  String get percivalNote => 'Merlin nélkül nem vehető be.';
+  @override
+  String get morganaNote => 'Percival nélkül nem vehető be.';
   @override
   String get optionalEvilLimitNote =>
-      'Választható gonosz szerep: 5–6 főnél legfeljebb 1, 7–9 főnél 2, '
-      '10 főnél 3.';
+      'Különleges gonosz szerep (Orgyilkos, Morgana, Mordred, Oberon): '
+      '5–6 főnél legfeljebb 2, 7–9 főnél 3, 10 főnél 4.';
   @override
   String get continueToPlayers => 'Tovább a játékosokhoz';
   @override
@@ -131,13 +138,16 @@ class HuStrings extends AppStrings {
   @override
   String get startGame => 'Játék indítása';
   @override
-  String setupErrorMessage(
-          SetupError error, int playerCount, int maxOptional) =>
+  String setupErrorMessage(SetupError error, int playerCount, int maxSpecial) =>
       switch (error) {
         SetupError.invalidPlayerCount => '5–10 játékos kell.',
-        SetupError.tooManyOptionalEvilRoles =>
-          '$playerCount játékosnál legfeljebb $maxOptional választható '
+        SetupError.tooManySpecialEvilRoles =>
+          '$playerCount játékosnál legfeljebb $maxSpecial különleges '
               'gonosz szerep lehet. Lépj vissza, és kapcsolj ki egyet.',
+        SetupError.percivalWithoutMerlin =>
+          'Percivalhoz Merlin is kell. Lépj vissza, és kapcsold be.',
+        SetupError.morganaWithoutPercival =>
+          'Morganához Percival is kell. Lépj vissza, és kapcsold be.',
         SetupError.duplicateNames => 'Két játékosnak nem lehet ugyanaz a neve.',
         SetupError.emptyName => 'Minden játékosnak kell név.',
       };
@@ -293,6 +303,7 @@ class HuStrings extends AppStrings {
           'Az Orgyilkos leleplezte Merlint: $assassinTarget.',
         EndReason.assassinMissed =>
           'Az Orgyilkos tévedett: $assassinTarget nem Merlin.',
+        EndReason.threeSuccessfulMissions => 'Három küldetés sikerült.',
       };
   @override
   String get allRoles => 'Szerepek';
@@ -342,13 +353,15 @@ class HuStrings extends AppStrings {
           '7 vagy több játékosnál a 4. küldetés csak 2 kudarc lappal bukik el.',
         ]),
         RuleSection('Szerepek', [
-          'Merlin (jó): tudja, kik a gonoszok (Mordredet kivéve), de nem '
-              'árulhatja el magát.',
-          'Percival (jó, választható): látja, ki Merlin. Ha Morgana is '
-              'játékban van, két nevet lát.',
+          'Merlin (jó, választható): tudja, kik a gonoszok (Mordredet '
+              'kivéve), de nem árulhatja el magát.',
+          'Percival (jó, választható, Merlin kell hozzá): látja, ki Merlin. '
+              'Ha Morgana is játékban van, két nevet lát.',
           'Artúr hű szolgája (jó): nincs különleges tudása.',
-          'Orgyilkos (gonosz): a végén megpróbálja kitalálni, ki Merlin.',
-          'Morgana (gonosz, választható): Percival előtt Merlinnek látszik.',
+          'Orgyilkos (gonosz, Merlinnel együtt választható): a végén '
+              'megpróbálja kitalálni, ki Merlin.',
+          'Morgana (gonosz, választható, Percival kell hozzá): Percival előtt '
+              'Merlinnek látszik.',
           'Mordred (gonosz, választható): Merlin nem látja gonosznak.',
           'Oberon (gonosz, választható): a többi gonosz nem tud róla, és ő '
               'sem ismeri őket. Merlin viszont látja.',
@@ -373,6 +386,8 @@ class HuStrings extends AppStrings {
           '3 sikeres küldetés: jön a merénylet. A gonoszok felfedik magukat, '
               'megbeszélik, majd az Orgyilkos megnevez egy játékost. Ha '
               'eltalálja Merlint, a gonoszok nyernek, ha nem, a jók.',
+          'Ha Merlin és az Orgyilkos nincs játékban, nincs merénylet: '
+              '3 sikeres küldetés után a jók nyernek.',
         ]),
         RuleSection('Az app használata', [
           'A titkos információt (szerep, küldetéslap) mindig csak az nézze, '

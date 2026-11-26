@@ -27,18 +27,23 @@
 ### Jó oldal
 
 - **Merlin:** tudja, kik a gonoszok (Mordredet kivéve), de nem árulhatja el magát, mert ha a végén leleplezik, a jók veszítenek.
-- **Percival** (opcionális): látja, ki Merlin, de ha Morgana is játékban van, két nevet lát, és nem tudja, melyikük az igazi.
+- **Percival** (opcionális, Merlin kell hozzá): látja, ki Merlin, de ha Morgana is játékban van, két nevet lát, és nem tudja, melyikük az igazi.
 - **Artúr hű szolgája:** nincs különleges tudása.
 
 ### Gonosz oldal
 
-- **Orgyilkos:** a játék végén megpróbálja kitalálni, ki Merlin.
-- **Morgana** (opcionális): Percival előtt Merlinnek látszik.
+- **Orgyilkos** (opcionális, csak Merlinnel együtt): a játék végén megpróbálja kitalálni, ki Merlin.
+- **Morgana** (opcionális, Percival kell hozzá): Percival előtt Merlinnek látszik.
 - **Mordred** (opcionális): Merlin nem látja gonosznak.
 - **Oberon** (opcionális): a többi gonosz nem tudja róla, hogy közéjük tartozik, és ő sem ismeri őket. Merlin viszont látja.
 - **Mordred csatlósa:** egyszerű gonosz, ismeri a társait.
 
-Alapjáték: Merlin és Orgyilkos, a többiek egyszerű jók és gonoszok. A Percival–Morgana párost érdemes együtt bevenni.
+Alapjáték: Merlin és Orgyilkos, a többiek egyszerű jók és gonoszok.
+
+Függőségek:
+- Merlin és az Orgyilkos csak együtt vehető be, és együtt is hagyható ki.
+- Percival csak Merlinnel vehető be, Morgana nélkül is (ekkor csak Merlint látja).
+- Morgana csak Percivallal vehető be, mert az egyetlen képessége Percival megtévesztése.
 
 ## Egy kör menete
 
@@ -56,6 +61,7 @@ Alapjáték: Merlin és Orgyilkos, a többiek egyszerű jók és gonoszok. A Per
 - **3 bukott küldetés:** a gonoszok nyernek.
 - **5 elutasított csapat egymás után:** a gonoszok nyernek.
 - **3 sikeres küldetés:** jön a **merénylet**. A gonoszok felfedik magukat, megbeszélik a dolgot, majd az Orgyilkos megnevez egy játékost. Ha eltalálja Merlint, a gonoszok nyernek, ha nem, a jók.
+- Ha Merlin és az Orgyilkos nincs játékban, nincs merénylet: **3 sikeres küldetés** után a jók azonnal nyernek.
 
 ---
 
@@ -68,9 +74,9 @@ Alapjáték: Merlin és Orgyilkos, a többiek egyszerű jók és gonoszok. A Per
 
 ## 1. Beállítás
 
-1. **Szerepek kiválasztása.** Ki-be kapcsolható a Percival+Morgana páros, Mordred és Oberon. Merlin, az Orgyilkos és az egyszerű jók és gonoszok mindig játékban vannak. Minden szerep mellett egy „i” gomb nyitja meg a rövid leírását.
+1. **Szerepek kiválasztása.** Ki-be kapcsolható a Merlin+Orgyilkos páros (alapból be van kapcsolva), Percival, Morgana, Mordred és Oberon, a fenti függőségek szerint: ha egy szerep feltétele hiányzik, a kapcsolója le van tiltva. Az egyszerű jók és gonoszok töltik ki a maradék helyeket. Minden szerep mellett egy „i” gomb nyitja meg a rövid leírását.
 2. **Játékosok.** Meg kell adni a játékosok nevét (5–10 fő). A korábban beírt neveket az app elmenti, ezekből érintéssel lehet választani, vagy újat lehet hozzáadni. Mentett név hosszan nyomva törölhető. Az előző játék játékosai előre ki vannak jelölve.
-- Az app nem enged több gonosz szerepet, mint ahány gonosz van. Ezt a játékosok megadása után ellenőrzi, és amíg nem stimmel, a játék nem indítható.
+- Az app nem enged több különleges gonosz szerepet (Orgyilkos, Morgana, Mordred, Oberon), mint ahány gonosz van. Ezt a játékosok megadása után ellenőrzi, és amíg nem stimmel, a játék nem indítható.
 
 ## 2. Szerepkiosztás
 
@@ -106,7 +112,7 @@ A köztes képernyő, ezt mindenki láthatja.
 
 ## 7. Merénylet
 
-Ha a jók megszerezték a 3 sikert:
+Ha a jók megszerezték a 3 sikert, és az Orgyilkos játékban van:
 
 - A gonoszok felfedik magukat, megbeszélik, majd az Orgyilkos a telefonon kiválasztja, szerinte ki Merlin. Bármelyik játékost megnevezheti.
 

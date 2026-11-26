@@ -35,7 +35,10 @@ enum EndReason {
   threeFailedMissions,
   fiveRejections,
   merlinAssassinated,
-  assassinMissed
+  assassinMissed,
+
+  /// Good won three missions in a game without Merlin and the Assassin.
+  threeSuccessfulMissions,
 }
 
 /// One proposed team and the outcome of its vote.

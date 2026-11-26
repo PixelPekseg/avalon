@@ -88,16 +88,23 @@ class EnStrings extends AppStrings {
       'Choose which roles are in the game. Everyone else will be a plain good '
       'or evil player.';
   @override
-  String get alwaysInGame => 'Always in the game';
+  String get alwaysInGame => 'Everyone else';
   @override
   String get optionalRoles => 'Optional roles';
   @override
-  String get percivalMorganaNote =>
-      'Percival and Morgana can only be added together.';
+  String get merlinAssassinPair => 'Merlin and the Assassin';
+  @override
+  String get merlinAssassinNote =>
+      'Only together. Without them there is no assassination: three '
+      'successful missions win the game for good.';
+  @override
+  String get percivalNote => 'Needs Merlin.';
+  @override
+  String get morganaNote => 'Needs Percival.';
   @override
   String get optionalEvilLimitNote =>
-      'Optional evil roles: at most 1 with 5–6 players, 2 with 7–9, '
-      '3 with 10.';
+      'Special evil roles (Assassin, Morgana, Mordred, Oberon): at most 2 '
+      'with 5–6 players, 3 with 7–9, 4 with 10.';
   @override
   String get continueToPlayers => 'Continue to players';
   @override
@@ -131,14 +138,16 @@ class EnStrings extends AppStrings {
   @override
   String get startGame => 'Start game';
   @override
-  String setupErrorMessage(
-          SetupError error, int playerCount, int maxOptional) =>
+  String setupErrorMessage(SetupError error, int playerCount, int maxSpecial) =>
       switch (error) {
         SetupError.invalidPlayerCount => '5–10 players are needed.',
-        SetupError.tooManyOptionalEvilRoles =>
-          'With $playerCount players at most $maxOptional optional evil '
-              '${maxOptional == 1 ? 'role is' : 'roles are'} allowed. '
-              'Go back and turn one off.',
+        SetupError.tooManySpecialEvilRoles =>
+          'With $playerCount players at most $maxSpecial special evil '
+              'roles are allowed. Go back and turn one off.',
+        SetupError.percivalWithoutMerlin =>
+          'Percival needs Merlin. Go back and turn Merlin on.',
+        SetupError.morganaWithoutPercival =>
+          'Morgana needs Percival. Go back and turn Percival on.',
         SetupError.duplicateNames => 'Two players cannot have the same name.',
         SetupError.emptyName => 'Every player needs a name.',
       };
@@ -296,6 +305,7 @@ class EnStrings extends AppStrings {
           'The Assassin found Merlin: $assassinTarget.',
         EndReason.assassinMissed =>
           'The Assassin was wrong: $assassinTarget is not Merlin.',
+        EndReason.threeSuccessfulMissions => 'Three missions succeeded.',
       };
   @override
   String get allRoles => 'Roles';
@@ -345,13 +355,15 @@ class EnStrings extends AppStrings {
           'With 7 or more players the 4th mission fails only with 2 fail cards.',
         ]),
         RuleSection('Roles', [
-          'Merlin (good): knows the evil players (except Mordred) but must not '
-              'give himself away.',
-          'Percival (good, optional): knows who Merlin is. If Morgana is in '
-              'the game, sees two names.',
+          'Merlin (good, optional): knows the evil players (except Mordred) '
+              'but must not give himself away.',
+          'Percival (good, optional, needs Merlin): knows who Merlin is. If '
+              'Morgana is in the game, sees two names.',
           'Loyal Servant of Arthur (good): no special knowledge.',
-          'Assassin (evil): tries to find Merlin at the end.',
-          'Morgana (evil, optional): appears as Merlin to Percival.',
+          'Assassin (evil, optional together with Merlin): tries to find '
+              'Merlin at the end.',
+          'Morgana (evil, optional, needs Percival): appears as Merlin to '
+              'Percival.',
           'Mordred (evil, optional): hidden from Merlin.',
           'Oberon (evil, optional): unknown to the other evil players and does '
               'not know them. Merlin can see him.',
@@ -376,6 +388,8 @@ class EnStrings extends AppStrings {
           '3 successful missions: the assassination follows. The evil players '
               'reveal themselves and discuss, then the Assassin names one '
               'player. If it is Merlin, evil wins; otherwise good wins.',
+          'Without Merlin and the Assassin there is no assassination: three '
+              'successful missions win the game for good.',
         ]),
         RuleSection('Using the app', [
           'Secret information (role, mission card) is only for the player whose '

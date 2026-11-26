@@ -71,16 +71,20 @@ class Game {
     final names = playerNames.map((n) => n.trim()).toList();
     final count = names.length;
 
-    final evil = <Role>[Role.assassin];
-    if (options.percivalMorgana) evil.add(Role.morgana);
-    if (options.mordred) evil.add(Role.mordred);
-    if (options.oberon) evil.add(Role.oberon);
+    final evil = <Role>[
+      if (options.merlinAssassin) Role.assassin,
+      if (options.morgana) Role.morgana,
+      if (options.mordred) Role.mordred,
+      if (options.oberon) Role.oberon,
+    ];
     while (evil.length < evilCountFor(count)) {
       evil.add(Role.minion);
     }
 
-    final good = <Role>[Role.merlin];
-    if (options.percivalMorgana) good.add(Role.percival);
+    final good = <Role>[
+      if (options.merlinAssassin) Role.merlin,
+      if (options.percival) Role.percival,
+    ];
     while (good.length < goodCountFor(count)) {
       good.add(Role.loyalServant);
     }
@@ -310,7 +314,12 @@ class Game {
     if (_state.failedMissions >= missionsToWin) {
       _endGame(Team.evil, EndReason.threeFailedMissions);
     } else if (_state.successfulMissions >= missionsToWin) {
-      _state.phase = GamePhase.assassination;
+      if (_state.hasRole(Role.assassin)) {
+        _state.phase = GamePhase.assassination;
+      } else {
+        // Without Merlin and the Assassin there is no assassination.
+        _endGame(Team.good, EndReason.threeSuccessfulMissions);
+      }
     } else {
       _state.phase = GamePhase.board;
     }

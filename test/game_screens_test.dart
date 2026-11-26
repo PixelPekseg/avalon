@@ -24,7 +24,7 @@ void main() {
     final controller = AppController(MemoryStorage()..values['locale'] = 'hu');
     await controller.startGame(
       ['Anna', 'Béla', 'Csaba', 'Dóri', 'Emese', 'Feri', 'Gábor'],
-      const GameOptions(percivalMorgana: true, oberon: true),
+      const GameOptions(percival: true, morgana: true, oberon: true),
     );
     await tester.pumpWidget(KerekasztalApp(controller: controller));
     await tester.pumpAndSettle();

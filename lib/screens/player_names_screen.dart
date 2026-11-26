@@ -119,7 +119,7 @@ class _PlayerNamesScreenState extends State<PlayerNamesScreen> {
       errorText = s.setupErrorMessage(
         error,
         count,
-        isValidPlayerCount(count) ? GameOptions.maxOptionalEvil(count) : 0,
+        isValidPlayerCount(count) ? GameOptions.maxSpecialEvil(count) : 0,
       );
     }
 

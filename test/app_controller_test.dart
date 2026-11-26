@@ -11,8 +11,8 @@ void main() {
   test('starting a game remembers names and options', () async {
     final storage = MemoryStorage();
     final controller = AppController(storage);
-    await controller.startGame(
-        [...players, ' Feri '], const GameOptions(percivalMorgana: true));
+    await controller.startGame([...players, ' Feri '],
+        const GameOptions(percival: true, morgana: true));
 
     expect(controller.knownNames,
         ['Anna', 'Béla', 'Csaba', 'Dóri', 'Emese', 'Feri']);
@@ -21,7 +21,8 @@ void main() {
 
     final restored = AppController(storage);
     expect(restored.knownNames, controller.knownNames);
-    expect(restored.lastOptions, const GameOptions(percivalMorgana: true));
+    expect(
+        restored.lastOptions, const GameOptions(percival: true, morgana: true));
     expect(restored.game!.state.roles, controller.game!.state.roles);
   });
 

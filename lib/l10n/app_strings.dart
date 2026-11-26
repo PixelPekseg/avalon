@@ -69,7 +69,10 @@ abstract class AppStrings {
   String get roleSelectionIntro;
   String get alwaysInGame;
   String get optionalRoles;
-  String get percivalMorganaNote;
+  String get merlinAssassinPair;
+  String get merlinAssassinNote;
+  String get percivalNote;
+  String get morganaNote;
   String get optionalEvilLimitNote;
   String get continueToPlayers;
   String get roleInfoTooltip;
@@ -87,7 +90,7 @@ abstract class AppStrings {
   String deleteSavedNameMessage(String name);
   String get nameAlreadyAdded;
   String get startGame;
-  String setupErrorMessage(SetupError error, int playerCount, int maxOptional);
+  String setupErrorMessage(SetupError error, int playerCount, int maxSpecial);
 
   // Passing the phone
   String get passPhoneTo;
