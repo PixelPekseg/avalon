@@ -26,9 +26,9 @@ class MissionResultScreen extends StatefulWidget {
 
 class _MissionResultScreenState extends State<MissionResultScreen>
     with SingleTickerProviderStateMixin {
-  static const _lead = 500; // ms before the first card turns
-  static const _perCard = 750; // ms between two cards
-  static const _turn = 450; // ms one card takes to turn
+  static const _lead = 800; // ms before the first card turns
+  static const _perCard = 1400; // ms between two cards
+  static const _turn = 600; // ms one card takes to turn
   static const _verdict = 700; // ms for the verdict to fade in
 
   /// true = success, false = fail, in shuffled order.
