@@ -206,8 +206,6 @@ class HuStrings extends AppStrings {
   @override
   String get leaderOrder => 'Vezérsorrend';
   @override
-  String get nextLeaderTag => 'következő';
-  @override
   String get proposeTeam => 'Csapatjelölés';
   @override
   String get history => 'Előzmények';

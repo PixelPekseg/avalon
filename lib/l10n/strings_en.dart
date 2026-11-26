@@ -206,8 +206,6 @@ class EnStrings extends AppStrings {
   @override
   String get leaderOrder => 'Leader order';
   @override
-  String get nextLeaderTag => 'next';
-  @override
   String get proposeTeam => 'Propose a team';
   @override
   String get history => 'History';

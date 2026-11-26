@@ -119,7 +119,6 @@ abstract class AppStrings {
   String get leaderTitle;
   String currentLeader(String name);
   String get leaderOrder;
-  String get nextLeaderTag;
   String get proposeTeam;
   String get history;
 

@@ -64,7 +64,6 @@ class BoardScreen extends StatelessWidget {
                   name: state.playerNames[state.leaderOrder[i]],
                   isCurrent: state.leaderOrder[i] == leader,
                   isNext: state.leaderOrder[i] == next,
-                  nextTag: s.nextLeaderTag,
                 ),
               ],
             ],
@@ -92,13 +91,11 @@ class _LeaderName extends StatelessWidget {
     required this.name,
     required this.isCurrent,
     required this.isNext,
-    required this.nextTag,
   });
 
   final String name;
   final bool isCurrent;
   final bool isNext;
-  final String nextTag;
 
   @override
   Widget build(BuildContext context) {
@@ -118,7 +115,7 @@ class _LeaderName extends StatelessWidget {
               border: Border(
                   bottom: BorderSide(color: AppColors.crimson, width: 2)))
           : null,
-      child: Text(isNext ? '$name ($nextTag)' : name, style: style),
+      child: Text(name, style: style),
     );
   }
 }
