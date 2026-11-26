@@ -20,3 +20,21 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+  # Bundled so the app works offline. Both fonts are under the SIL Open Font
+  # License; see assets/fonts/OFL-*.txt.
+  fonts:
+    - family: Oswald
+      fonts:
+        - asset: assets/fonts/Oswald-Variable.ttf
+    - family: Spectral
+      fonts:
+        - asset: assets/fonts/Spectral-Regular.ttf
+        - asset: assets/fonts/Spectral-Italic.ttf
+          style: italic
+        - asset: assets/fonts/Spectral-Bold.ttf
+          weight: 700
+    # Card suits (♠ ♥ ♣ ♦ ♛) as flat glyphs instead of iOS emoji.
+    - family: NotoSansSymbols2
+      fonts:
+        - asset: assets/fonts/NotoSansSymbols2-Regular.ttf

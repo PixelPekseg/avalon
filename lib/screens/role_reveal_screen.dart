@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../l10n/app_strings.dart';
 import '../models/game.dart';
+import '../theme/app_theme.dart';
 import '../widgets/app_scope.dart';
+import '../widgets/design.dart';
 import '../widgets/game_scaffold.dart';
 import '../widgets/pass_phone_gate.dart';
-import '../widgets/role_info_button.dart';
 
 /// Replaces "everyone close your eyes": each player sees their secret role.
 class RoleRevealScreen extends StatelessWidget {
@@ -18,13 +19,12 @@ class RoleRevealScreen extends StatelessWidget {
     final s = AppStrings.of(context);
     final state = game.state;
     final player = game.currentRevealPlayer;
-    final name = state.playerNames[player];
 
     return GameScaffold(
       title: s.roleSelectionTitle,
       body: PassPhoneGate(
         key: ValueKey('reveal-$player'),
-        playerName: name,
+        playerName: state.playerNames[player],
         progress: s.revealProgress(player + 1, state.playerCount),
         secretBuilder: (context) => _SecretRole(game: game, player: player),
       ),
@@ -41,11 +41,12 @@ class _SecretRole extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = AppStrings.of(context);
-    final theme = Theme.of(context);
     final state = game.state;
     final role = state.roles[player];
+    final evil = role.isEvil;
+    final color = teamColor(role.team);
+    final suit = Suits.forRole(role);
     final knowledge = game.knowledgeFor(player);
-    final color = teamColor(context, role.team);
 
     final String? knowledgeTitle = switch (knowledge.kind) {
       KnowledgeKind.none => null,
@@ -56,68 +57,90 @@ class _SecretRole extends StatelessWidget {
           ? s.knowledgeNoTeammates
           : s.knowledgeEvilTeammates,
     };
+    // Merlin and evil players see evil names; Percival sees Merlin candidates.
+    final namesAreEvil = knowledge.kind == KnowledgeKind.evilPlayers ||
+        knowledge.kind == KnowledgeKind.evilTeammates;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(state.playerNames[player],
-                    style: theme.textTheme.titleMedium,
-                    textAlign: TextAlign.center),
-                const SizedBox(height: 16),
-                Text(s.yourRole,
-                    style: theme.textTheme.labelLarge,
-                    textAlign: TextAlign.center),
-                Text(
-                  s.roleName(role),
-                  style: theme.textTheme.headlineLarge
-                      ?.copyWith(color: color, fontWeight: FontWeight.bold),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 4),
-                Text(s.yourTeam(role.team),
-                    style: theme.textTheme.titleMedium?.copyWith(color: color),
-                    textAlign: TextAlign.center),
-                const SizedBox(height: 16),
-                Text(s.roleDescription(role),
-                    style: theme.textTheme.bodyLarge,
-                    textAlign: TextAlign.center),
-                if (knowledgeTitle != null) ...[
-                  const SizedBox(height: 24),
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Column(
-                        children: [
-                          Text(knowledgeTitle,
-                              style: theme.textTheme.titleMedium,
-                              textAlign: TextAlign.center),
-                          const SizedBox(height: 8),
-                          for (final p in knowledge.players)
-                            Text(state.playerNames[p],
-                                style: theme.textTheme.headlineSmall,
-                                textAlign: TextAlign.center),
-                        ],
-                      ),
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+            children: [
+              Text(
+                caps(state.playerNames[player]),
+                textAlign: TextAlign.center,
+                style: AppText.display(14, color: AppColors.steel, spacing: 3),
+              ),
+              const SizedBox(height: 12),
+              FramedPanel(
+                suit: suit,
+                evil: evil,
+                child: Column(
+                  children: [
+                    Kicker(s.yourRole),
+                    const SizedBox(height: 8),
+                    Text(suit,
+                        style: TextStyle(
+                          fontSize: 54,
+                          height: 1,
+                          color: color,
+                          shadows: evil
+                              ? [
+                                  Shadow(
+                                    color: AppColors.crimson
+                                        .withValues(alpha: 0.5),
+                                    blurRadius: 20,
+                                  ),
+                                ]
+                              : null,
+                        )),
+                    const SizedBox(height: 6),
+                    Text(
+                      caps(s.roleName(role)),
+                      textAlign: TextAlign.center,
+                      style: AppText.display(34, weight: 600, spacing: 3),
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 2),
+                    Text(
+                      caps(s.teamName(role.team)),
+                      style: AppText.display(12, color: color, spacing: 3),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      s.roleDescription(role),
+                      textAlign: TextAlign.center,
+                      style: AppText.body(15, color: AppColors.steelLight),
+                    ),
+                  ],
+                ),
+              ),
+              if (knowledgeTitle != null) ...[
+                const SizedBox(height: 18),
+                Kicker(knowledgeTitle),
+                const SizedBox(height: 8),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final p in knowledge.players)
+                      NameTag(state.playerNames[p], evil: namesAreEvil),
+                  ],
+                ),
               ],
-            ),
+            ],
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-          child: FilledButton.icon(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+          child: SlantButton(
+            label: s.hide,
+            primary: false,
+            icon: Icons.visibility_off,
             onPressed: () =>
                 AppScope.read(context).act((g) => g.finishReveal()),
-            icon: const Icon(Icons.visibility_off),
-            label: Text(s.hide),
           ),
         ),
       ],

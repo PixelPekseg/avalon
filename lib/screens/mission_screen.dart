@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../l10n/app_strings.dart';
 import '../models/game.dart';
-import '../models/role.dart';
+import '../theme/app_theme.dart';
 import '../widgets/app_scope.dart';
+import '../widgets/design.dart';
 import '../widgets/game_scaffold.dart';
 import '../widgets/pass_phone_gate.dart';
-import '../widgets/role_info_button.dart';
 
 /// Team members play their secret cards one after another.
 class MissionScreen extends StatelessWidget {
@@ -51,62 +51,66 @@ class _CardChooserState extends State<_CardChooser> {
   @override
   Widget build(BuildContext context) {
     final s = AppStrings.of(context);
-    final theme = Theme.of(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              children: [
-                Text(widget.playerName, style: theme.textTheme.titleMedium),
-                const SizedBox(height: 8),
-                Text(s.chooseCard, style: theme.textTheme.headlineSmall),
-                const SizedBox(height: 24),
-                Row(
-                  children: [
-                    Expanded(
-                      child: _MissionCard(
-                        label: s.success,
-                        icon: Icons.check_circle,
-                        color: teamColor(context, Team.good),
-                        selected: _success == true,
-                        onTap: () => setState(() => _success = true),
-                      ),
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+            children: [
+              Kicker(s.chooseCard),
+              Text(
+                caps(widget.playerName),
+                textAlign: TextAlign.center,
+                style: AppText.display(34, weight: 600, spacing: 2),
+              ),
+              const SizedBox(height: 20),
+              Row(
+                children: [
+                  Expanded(
+                    child: _MissionCard(
+                      label: s.success,
+                      suit: Suits.spade,
+                      evil: false,
+                      selected: _success == true,
+                      onTap: () => setState(() => _success = true),
                     ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: _MissionCard(
-                        label: s.fail,
-                        icon: Icons.cancel,
-                        color: teamColor(context, Team.evil),
-                        selected: _success == false,
-                        onTap: widget.canFail
-                            ? () => setState(() => _success = false)
-                            : null,
-                      ),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: _MissionCard(
+                      label: s.fail,
+                      suit: Suits.heart,
+                      evil: true,
+                      selected: _success == false,
+                      onTap: widget.canFail
+                          ? () => setState(() => _success = false)
+                          : null,
                     ),
-                  ],
-                ),
-                if (!widget.canFail) ...[
-                  const SizedBox(height: 16),
-                  Text(s.goodCannotFail, textAlign: TextAlign.center),
+                  ),
                 ],
+              ),
+              if (!widget.canFail) ...[
+                const SizedBox(height: 16),
+                Text(
+                  s.goodCannotFail,
+                  textAlign: TextAlign.center,
+                  style: AppText.body(15, color: AppColors.muted, italic: true),
+                ),
               ],
-            ),
+            ],
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-          child: FilledButton.icon(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+          child: SlantButton(
+            label: s.submitCard,
+            icon: Icons.send,
             onPressed: _success == null
                 ? null
                 : () => AppScope.read(context)
                     .act((g) => g.playCard(success: _success!)),
-            icon: const Icon(Icons.send),
-            label: Text(s.submitCard),
           ),
         ),
       ],
@@ -117,49 +121,59 @@ class _CardChooserState extends State<_CardChooser> {
 class _MissionCard extends StatelessWidget {
   const _MissionCard({
     required this.label,
-    required this.icon,
-    required this.color,
+    required this.suit,
+    required this.evil,
     required this.selected,
     required this.onTap,
   });
 
   final String label;
-  final IconData icon;
-  final Color color;
+  final String suit;
+  final bool evil;
   final bool selected;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final enabled = onTap != null;
-    final effective = enabled ? color : theme.disabledColor;
+    final color = evil ? AppColors.crimson : AppColors.steelLight;
 
-    return AspectRatio(
-      aspectRatio: 0.7,
-      child: Material(
-        color: selected
-            ? effective.withValues(alpha: 0.18)
-            : theme.colorScheme.surfaceContainerHigh,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(
-            color: selected ? effective : theme.colorScheme.outlineVariant,
-            width: selected ? 3 : 1,
-          ),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
+    return Opacity(
+      opacity: enabled ? (selected ? 1 : 0.75) : 0.3,
+      child: Semantics(
+        button: true,
+        selected: selected,
+        enabled: enabled,
+        label: label,
+        excludeSemantics: true,
+        child: GestureDetector(
           onTap: onTap,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(icon, size: 56, color: effective),
-              const SizedBox(height: 12),
-              Text(label,
-                  style:
-                      theme.textTheme.titleLarge?.copyWith(color: effective)),
-            ],
+          child: AspectRatio(
+            aspectRatio: 0.66,
+            child: FramedPanel(
+              suit: suit,
+              evil: evil,
+              allCorners: false,
+              highlighted: selected,
+              padding: EdgeInsets.zero,
+              child: Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(suit,
+                        style:
+                            TextStyle(fontSize: 56, height: 1, color: color)),
+                    const SizedBox(height: 12),
+                    Text(
+                      caps(label),
+                      style: AppText.display(15,
+                          color: selected ? Colors.white : AppColors.steel,
+                          spacing: 4),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
         ),
       ),

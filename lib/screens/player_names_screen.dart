@@ -4,7 +4,10 @@ import '../l10n/app_strings.dart';
 import '../models/game.dart';
 import '../models/game_options.dart';
 import '../models/rules.dart';
+import '../theme/app_theme.dart';
 import '../widgets/app_scope.dart';
+import '../widgets/dark_scaffold.dart';
+import '../widgets/design.dart';
 import 'game_screen.dart';
 
 /// Second setup step: pick players from saved names or add new ones.
@@ -101,7 +104,6 @@ class _PlayerNamesScreenState extends State<PlayerNamesScreen> {
   @override
   Widget build(BuildContext context) {
     final s = AppStrings.of(context);
-    final theme = Theme.of(context);
     final controller = AppScope.of(context);
     final knownNames = controller.knownNames;
     final error = validateSetup(_players, widget.options);
@@ -121,126 +123,121 @@ class _PlayerNamesScreenState extends State<PlayerNamesScreen> {
       );
     }
 
-    return Scaffold(
-      appBar: AppBar(title: Text(s.playersTitle)),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                children: [
-                  if (knownNames.isNotEmpty) ...[
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-                      child: Text(s.savedNames,
-                          style: theme.textTheme.titleMedium),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Text(s.savedNamesHint,
-                          style: theme.textTheme.bodySmall),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 8),
-                      child: Wrap(
-                        spacing: 8,
-                        runSpacing: 4,
-                        children: [
-                          for (final name in knownNames)
-                            GestureDetector(
-                              onLongPress: () => _confirmForget(name),
-                              child: FilterChip(
-                                label: Text(name),
-                                selected: _contains(name),
-                                onSelected: (selected) {
-                                  if (selected) {
-                                    _addPlayer(name);
-                                  } else {
-                                    setState(() => _players.removeWhere((p) =>
-                                        p.toLowerCase() == name.toLowerCase()));
-                                  }
-                                },
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                    const Divider(),
-                  ],
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: TextField(
-                            controller: _nameController,
-                            focusNode: _nameFocus,
-                            enabled: !isFull,
-                            textCapitalization: TextCapitalization.words,
-                            textInputAction: TextInputAction.done,
-                            decoration: InputDecoration(
-                              labelText: s.newNameHint,
-                              border: const OutlineInputBorder(),
-                            ),
-                            onSubmitted: (_) => _submitNewName(),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        IconButton.filled(
-                          tooltip: s.addName,
-                          onPressed: isFull ? null : _submitNewName,
-                          icon: const Icon(Icons.person_add),
-                        ),
-                      ],
+    return DarkScaffold(
+      title: s.playersTitle,
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+        children: [
+          if (knownNames.isNotEmpty) ...[
+            Text(caps(s.savedNames),
+                style: AppText.kicker(color: AppColors.steel)),
+            const SizedBox(height: 4),
+            Text(s.savedNamesHint,
+                style: AppText.body(14, color: AppColors.muted, italic: true)),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final name in knownNames)
+                  GestureDetector(
+                    onLongPress: () => _confirmForget(name),
+                    child: FilterChip(
+                      label: Text(name),
+                      selected: _contains(name),
+                      onSelected: (selected) {
+                        if (selected) {
+                          _addPlayer(name);
+                        } else {
+                          setState(() => _players.removeWhere(
+                              (p) => p.toLowerCase() == name.toLowerCase()));
+                        }
+                      },
                     ),
                   ),
-                  if (_players.isEmpty)
-                    Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Text(s.noPlayersYet,
-                          style: theme.textTheme.bodyMedium),
-                    ),
-                  for (var i = 0; i < _players.length; i++)
-                    ListTile(
-                      leading: CircleAvatar(child: Text('${i + 1}')),
-                      title: Text(_players[i]),
-                      trailing: IconButton(
-                        tooltip: s.removePlayerTooltip,
-                        icon: const Icon(Icons.close),
-                        onPressed: () => _removePlayer(_players[i]),
-                      ),
-                    ),
-                ],
-              ),
+              ],
             ),
+            const SuitDivider(),
+          ],
+          Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  controller: _nameController,
+                  focusNode: _nameFocus,
+                  enabled: !isFull,
+                  style: AppText.display(18, spacing: 1),
+                  textCapitalization: TextCapitalization.words,
+                  textInputAction: TextInputAction.done,
+                  decoration: InputDecoration(labelText: s.newNameHint),
+                  onSubmitted: (_) => _submitNewName(),
+                ),
+              ),
+              const SizedBox(width: 10),
+              SizedBox(
+                width: 56,
+                height: 56,
+                child: Material(
+                  color: isFull ? AppColors.steelDark : AppColors.crimson,
+                  child: IconButton(
+                    tooltip: s.addName,
+                    color: Colors.white,
+                    onPressed: isFull ? null : _submitNewName,
+                    icon: const Icon(Icons.person_add),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          if (_players.isEmpty)
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(status, textAlign: TextAlign.center),
-                  if (errorText != null)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 4),
-                      child: Text(
-                        errorText,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: theme.colorScheme.error),
-                      ),
-                    ),
-                  const SizedBox(height: 8),
-                  FilledButton.icon(
-                    onPressed: error == null && !_starting ? _start : null,
-                    icon: const Icon(Icons.play_arrow),
-                    label: Text(s.startGame),
-                  ),
-                ],
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: Text(s.noPlayersYet,
+                  style:
+                      AppText.body(15, color: AppColors.muted, italic: true)),
+            ),
+          for (var i = 0; i < _players.length; i++)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: ListTile(
+                tileColor: AppColors.panel,
+                shape: Border.all(color: AppColors.line),
+                leading: SuitGem(label: '${i + 1}', size: 34),
+                title: Text(_players[i]),
+                trailing: IconButton(
+                  tooltip: s.removePlayerTooltip,
+                  icon: const Icon(Icons.close),
+                  onPressed: () => _removePlayer(_players[i]),
+                ),
               ),
             ),
+        ],
+      ),
+      bottom: ButtonStack(
+        header: Column(
+          children: [
+            Text(status,
+                textAlign: TextAlign.center,
+                style: AppText.display(14, color: AppColors.steel, spacing: 1)),
+            if (errorText != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(
+                  errorText,
+                  textAlign: TextAlign.center,
+                  style: AppText.body(14, color: AppColors.crimsonSoft),
+                ),
+              ),
           ],
         ),
+        children: [
+          SlantButton(
+            label: s.startGame,
+            icon: Icons.play_arrow,
+            onPressed: error == null && !_starting ? _start : null,
+          ),
+        ],
       ),
     );
   }

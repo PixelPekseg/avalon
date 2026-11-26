@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../l10n/app_strings.dart';
 import '../models/game_state.dart';
-import '../models/role.dart';
-import 'role_info_button.dart';
+import '../theme/app_theme.dart';
+import 'design.dart';
 
 /// Every proposed team and every mission result, grouped by mission.
 class HistoryView extends StatelessWidget {
@@ -14,11 +14,11 @@ class HistoryView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = AppStrings.of(context);
-    final theme = Theme.of(context);
     if (state.proposals.isEmpty) {
       return Padding(
         padding: const EdgeInsets.all(16),
-        child: Text(s.noHistory),
+        child: Text(s.noHistory,
+            style: AppText.body(15, color: AppColors.muted, italic: true)),
       );
     }
 
@@ -31,18 +31,21 @@ class HistoryView extends StatelessWidget {
       children: [
         for (final m in missionIndices) ...[
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-            child:
-                Text(s.missionTitle(m + 1), style: theme.textTheme.titleSmall),
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+            child: Text(
+              caps(s.missionTitle(m + 1)),
+              style: AppText.kicker(color: AppColors.steel),
+            ),
           ),
           for (final p in state.proposals.where((p) => p.missionIndex == m))
             ListTile(
               dense: true,
-              leading: Icon(
-                p.approved ? Icons.thumb_up : Icons.thumb_down,
-                color: p.approved
-                    ? theme.colorScheme.primary
-                    : theme.colorScheme.outline,
+              leading: Text(
+                Suits.diamond,
+                style: TextStyle(
+                  fontSize: 16,
+                  color: p.approved ? AppColors.steelLight : AppColors.muted,
+                ),
               ),
               title: Text(namesOf(p.team)),
               subtitle: Text(
@@ -50,30 +53,24 @@ class HistoryView extends StatelessWidget {
                 '${p.approved ? s.approvedTag : s.rejectedTag}',
               ),
             ),
-          if (m < state.missions.length)
-            _MissionResultTile(result: state.missions[m]),
+          if (m < state.missions.length) _resultTile(s, state.missions[m]),
         ],
       ],
     );
   }
-}
 
-class _MissionResultTile extends StatelessWidget {
-  const _MissionResultTile({required this.result});
-
-  final MissionResult result;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = AppStrings.of(context);
-    final team = result.succeeded ? Team.good : Team.evil;
+  Widget _resultTile(AppStrings s, MissionResult result) {
+    final color = result.succeeded ? AppColors.steelLight : AppColors.crimson;
     return ListTile(
       dense: true,
-      leading: Icon(
-        result.succeeded ? Icons.check_circle : Icons.cancel,
-        color: teamColor(context, team),
+      leading: Text(
+        result.succeeded ? Suits.spade : Suits.heart,
+        style: TextStyle(fontSize: 18, color: color),
       ),
-      title: Text(result.succeeded ? s.missionSucceeded : s.missionFailed),
+      title: Text(
+        result.succeeded ? s.missionSucceeded : s.missionFailed,
+        style: AppText.display(16, color: color, spacing: 1),
+      ),
       subtitle: Text(s.resultSummary(result.successCount, result.failCount)),
     );
   }

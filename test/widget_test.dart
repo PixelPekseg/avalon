@@ -7,6 +7,7 @@ import 'package:kerekasztal/l10n/strings_hu.dart';
 import 'package:kerekasztal/models/game_options.dart';
 import 'package:kerekasztal/services/app_controller.dart';
 import 'package:kerekasztal/services/app_storage.dart';
+import 'package:kerekasztal/theme/app_theme.dart';
 
 Future<AppController> pumpApp(WidgetTester tester,
     {String locale = 'hu'}) async {
@@ -21,31 +22,31 @@ void main() {
   testWidgets('home shows new game and rulebook in Hungarian', (tester) async {
     await pumpApp(tester);
     const s = HuStrings();
-    expect(find.text(s.newGame), findsOneWidget);
-    expect(find.text(s.rulebook), findsOneWidget);
-    expect(find.text(s.continueGame), findsNothing);
+    expect(find.text(caps(s.newGame)), findsOneWidget);
+    expect(find.text(caps(s.rulebook)), findsOneWidget);
+    expect(find.text(caps(s.continueGame)), findsNothing);
   });
 
   testWidgets('home is in English when English is chosen', (tester) async {
     await pumpApp(tester, locale: 'en');
     const s = EnStrings();
-    expect(find.text(s.newGame), findsOneWidget);
+    expect(find.text(caps(s.newGame)), findsOneWidget);
   });
 
   testWidgets('rulebook opens', (tester) async {
     await pumpApp(tester);
     const s = HuStrings();
-    await tester.tap(find.text(s.rulebook));
+    await tester.tap(find.text(caps(s.rulebook)));
     await tester.pumpAndSettle();
-    expect(find.text(s.rulebookSections.first.title), findsOneWidget);
+    expect(find.text(caps(s.rulebookSections.first.title)), findsOneWidget);
   });
 
   testWidgets('role info dialog opens from the role selection', (tester) async {
     await pumpApp(tester);
     const s = HuStrings();
-    await tester.tap(find.text(s.newGame));
+    await tester.tap(find.text(caps(s.newGame)));
     await tester.pumpAndSettle();
-    expect(find.text(s.roleSelectionTitle), findsOneWidget);
+    expect(find.text(caps(s.roleSelectionTitle)), findsOneWidget);
     await tester.tap(find.byIcon(Icons.info_outline).first);
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsOneWidget);
@@ -57,22 +58,22 @@ void main() {
         ['Anna', 'Béla', 'Csaba', 'Dóri', 'Emese'], const GameOptions());
     await tester.pumpAndSettle();
     const s = HuStrings();
-    await tester.tap(find.text(s.continueGame));
+    await tester.tap(find.text(caps(s.continueGame)));
     await tester.pumpAndSettle();
 
     final first = controller.game!.state.playerNames[0];
     final role = controller.game!.state.roles[0];
-    expect(find.text(s.passPhoneTo), findsOneWidget);
-    expect(find.text(s.roleName(role)), findsNothing);
+    expect(find.text(caps(s.passPhoneTo)), findsOneWidget);
+    expect(find.text(caps(s.roleName(role))), findsNothing);
 
-    await tester.tap(find.text(s.iAmPlayer(first)));
+    await tester.tap(find.text(caps(s.iAmPlayer(first))));
     await tester.pumpAndSettle();
-    expect(find.text(s.roleName(role)), findsOneWidget);
+    expect(find.text(caps(s.roleName(role))), findsOneWidget);
 
-    await tester.tap(find.text(s.hide));
+    await tester.tap(find.text(caps(s.hide)));
     await tester.pumpAndSettle();
-    expect(find.text(s.roleName(role)), findsNothing);
-    expect(find.text(s.iAmPlayer(controller.game!.state.playerNames[1])),
+    expect(find.text(caps(s.roleName(role))), findsNothing);
+    expect(find.text(caps(s.iAmPlayer(controller.game!.state.playerNames[1]))),
         findsOneWidget);
   });
 

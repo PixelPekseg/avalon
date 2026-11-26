@@ -111,6 +111,8 @@ abstract class AppStrings {
   String teamSizeShort(int size);
   String get twoFailsNeeded;
   String rejections(int count, int max);
+  String get rejectionsLabel;
+  String get leaderTitle;
   String currentLeader(String name);
   String get leaderOrder;
   String get nextLeaderTag;

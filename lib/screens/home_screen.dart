@@ -1,7 +1,12 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../l10n/app_strings.dart';
+import '../theme/app_theme.dart';
 import '../widgets/app_scope.dart';
+import '../widgets/dark_scaffold.dart';
+import '../widgets/design.dart';
 import 'game_screen.dart';
 import 'role_selection_screen.dart';
 import 'rulebook_screen.dart';
@@ -16,16 +21,16 @@ class HomeScreen extends StatelessWidget {
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: Text(s.discardGameTitle),
+          title: Text(caps(s.discardGameTitle)),
           content: Text(s.discardGameMessage),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
-              child: Text(s.cancel),
+              child: Text(caps(s.cancel)),
             ),
             TextButton(
               onPressed: () => Navigator.of(context).pop(true),
-              child: Text(s.newGame),
+              child: Text(caps(s.newGame)),
             ),
           ],
         ),
@@ -41,71 +46,129 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppStrings.of(context);
     final controller = AppScope.of(context);
-    final theme = Theme.of(context);
+    final unfinished = controller.hasUnfinishedGame;
 
-    return Scaffold(
-      appBar: AppBar(actions: const [_LanguageMenu()]),
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Icon(Icons.shield_moon_outlined,
-                      size: 96, color: theme.colorScheme.primary),
-                  const SizedBox(height: 16),
-                  Text(
-                    s.appTitle,
-                    style: theme.textTheme.displaySmall
-                        ?.copyWith(fontWeight: FontWeight.bold),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    s.appSubtitle,
-                    style: theme.textTheme.bodyLarge,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 48),
-                  if (controller.hasUnfinishedGame) ...[
-                    FilledButton.icon(
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                            builder: (_) => const GameScreen()),
-                      ),
-                      icon: const Icon(Icons.play_arrow),
-                      label: Text(s.continueGame),
-                    ),
-                    const SizedBox(height: 12),
-                    OutlinedButton.icon(
-                      onPressed: () => _newGame(context),
-                      icon: const Icon(Icons.add),
-                      label: Text(s.newGame),
-                    ),
-                  ] else
-                    FilledButton.icon(
-                      onPressed: () => _newGame(context),
-                      icon: const Icon(Icons.play_arrow),
-                      label: Text(s.newGame),
-                    ),
-                  const SizedBox(height: 12),
-                  OutlinedButton.icon(
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                          builder: (_) => const RulebookScreen()),
-                    ),
-                    icon: const Icon(Icons.menu_book),
-                    label: Text(s.rulebook),
-                  ),
-                ],
-              ),
+    void openGame() => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const GameScreen()),
+        );
+    void openRules() => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const RulebookScreen()),
+        );
+
+    return DarkScaffold(
+      showBack: false,
+      actions: const [_LanguageMenu()],
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 28),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Center(child: _Medallion()),
+                const SizedBox(height: 22),
+                Text(
+                  caps(s.appTitle),
+                  textAlign: TextAlign.center,
+                  style: AppText.display(34, weight: 600, spacing: 4),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  s.appSubtitle,
+                  textAlign: TextAlign.center,
+                  style: AppText.body(16, color: AppColors.steel, italic: true),
+                ),
+                const SuitDivider(),
+              ],
             ),
           ),
         ),
+      ),
+      bottom: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420),
+          child: ButtonStack(
+            children: [
+              if (unfinished)
+                SlantButton(label: s.continueGame, onPressed: openGame),
+              SlantButton(
+                label: s.newGame,
+                primary: !unfinished,
+                onPressed: () => _newGame(context),
+              ),
+              SlantButton(
+                label: s.rulebook,
+                primary: false,
+                onPressed: openRules,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Diamond emblem with crossed swords and the four suits around it.
+class _Medallion extends StatelessWidget {
+  const _Medallion();
+
+  @override
+  Widget build(BuildContext context) {
+    const size = 168.0;
+    const suitStyle = TextStyle(fontSize: 22, color: AppColors.steelLight);
+    final redStyle = suitStyle.copyWith(color: AppColors.crimson);
+
+    return SizedBox.square(
+      dimension: size,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Transform.rotate(
+            angle: math.pi / 4,
+            child: Container(
+              width: 96,
+              height: 96,
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xFF1B1D21), Color(0xFF0D0D0F)],
+                ),
+                border: Border.all(color: AppColors.lineStrong),
+                boxShadow: const [
+                  BoxShadow(
+                      color: Colors.black54,
+                      blurRadius: 20,
+                      offset: Offset(0, 8)),
+                ],
+              ),
+              padding: const EdgeInsets.all(8),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  border: Border.all(
+                      color: AppColors.crimson.withValues(alpha: 0.6)),
+                ),
+              ),
+            ),
+          ),
+          const Text(Suits.crown,
+              style: TextStyle(fontSize: 46, color: Colors.white)),
+          const Align(
+              alignment: Alignment.topCenter,
+              child: Text(Suits.spade, style: suitStyle)),
+          Align(
+              alignment: Alignment.centerRight,
+              child: Text(Suits.heart, style: redStyle)),
+          const Align(
+              alignment: Alignment.bottomCenter,
+              child: Text(Suits.club, style: suitStyle)),
+          Align(
+              alignment: Alignment.centerLeft,
+              child: Text(Suits.diamond, style: redStyle)),
+        ],
       ),
     );
   }

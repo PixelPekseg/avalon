@@ -4,6 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'l10n/app_strings.dart';
 import 'screens/home_screen.dart';
 import 'services/app_controller.dart';
+import 'theme/app_theme.dart';
 import 'widgets/app_scope.dart';
 
 class KerekasztalApp extends StatelessWidget {
@@ -39,29 +40,11 @@ class KerekasztalApp extends StatelessWidget {
             GlobalCupertinoLocalizations.delegate,
           ],
           localeListResolutionCallback: (locales, _) => resolveLocale(locales),
-          theme: _theme(Brightness.light),
-          darkTheme: _theme(Brightness.dark),
+          // The design is dark only.
+          theme: buildAppTheme(),
+          themeMode: ThemeMode.dark,
           home: const HomeScreen(),
         ),
-      ),
-    );
-  }
-
-  static ThemeData _theme(Brightness brightness) {
-    final base = ThemeData(
-      useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: const Color(0xFF2F4A8A),
-        brightness: brightness,
-      ),
-    );
-    const buttonSize = Size(double.infinity, 52);
-    return base.copyWith(
-      filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(minimumSize: buttonSize),
-      ),
-      outlinedButtonTheme: OutlinedButtonThemeData(
-        style: OutlinedButton.styleFrom(minimumSize: buttonSize),
       ),
     );
   }

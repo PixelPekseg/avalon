@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../l10n/app_strings.dart';
 import '../models/game_state.dart';
-import '../models/role.dart';
 import '../models/rules.dart';
-import 'role_info_button.dart';
+import '../theme/app_theme.dart';
+import 'design.dart';
 
-/// The five missions as circles: team size, result and the 2-fail marker.
+const _roman = ['I', 'II', 'III', 'IV', 'V'];
+
+/// The five missions as diamonds: team size, result and the 2-fail marker.
 class MissionTrack extends StatelessWidget {
   const MissionTrack({super.key, required this.state});
 
@@ -15,97 +17,49 @@ class MissionTrack extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = AppStrings.of(context);
-    final theme = Theme.of(context);
     final sizes = missionSizesFor(state.playerCount);
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (var i = 0; i < missionCount; i++)
-          Expanded(
-            child: _MissionCircle(
-              label: s.missionNumber(i + 1),
-              size: s.teamSizeShort(sizes[i]),
-              result: i < state.missions.length ? state.missions[i] : null,
-              isCurrent: i == state.currentMissionIndex &&
-                  state.phase != GamePhase.gameOver,
-              note: failsRequired(state.playerCount, i) > 1
-                  ? s.twoFailsNeeded
-                  : null,
-              theme: theme,
-            ),
-          ),
-      ],
+    return Semantics(
+      label: s.boardTitle,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (var i = 0; i < missionCount; i++)
+            Expanded(child: _mission(i, sizes[i])),
+        ],
+      ),
     );
   }
-}
 
-class _MissionCircle extends StatelessWidget {
-  const _MissionCircle({
-    required this.label,
-    required this.size,
-    required this.result,
-    required this.isCurrent,
-    required this.note,
-    required this.theme,
-  });
+  Widget _mission(int i, int size) {
+    final MissionResult? result =
+        i < state.missions.length ? state.missions[i] : null;
+    final isCurrent =
+        i == state.currentMissionIndex && state.phase != GamePhase.gameOver;
+    final twoFails = failsRequired(state.playerCount, i) > 1;
 
-  final String label;
-  final String size;
-  final MissionResult? result;
-  final bool isCurrent;
-  final String? note;
-  final ThemeData theme;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = theme.colorScheme;
-    final result = this.result;
-    final Color fill;
-    final Color foreground;
-    if (result == null) {
-      fill = scheme.surfaceContainerHighest;
-      foreground = scheme.onSurface;
+    final GemStyle style;
+    final String label;
+    if (result != null) {
+      style = result.succeeded ? GemStyle.success : GemStyle.fail;
+      label = result.succeeded ? Suits.spade : Suits.heart;
     } else {
-      fill = teamColor(context, result.succeeded ? Team.good : Team.evil);
-      foreground = result.succeeded ? scheme.onPrimary : scheme.onError;
+      style = isCurrent ? GemStyle.current : GemStyle.neutral;
+      label = '$size';
     }
 
     return Column(
       children: [
-        Text(label, style: theme.textTheme.labelMedium),
-        const SizedBox(height: 4),
-        AspectRatio(
-          aspectRatio: 1,
-          child: Container(
-            margin: const EdgeInsets.symmetric(horizontal: 4),
-            decoration: BoxDecoration(
-              color: fill,
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: isCurrent ? scheme.primary : Colors.transparent,
-                width: 3,
-              ),
-            ),
-            alignment: Alignment.center,
-            child: result == null
-                ? Text(size,
-                    style: theme.textTheme.titleMedium
-                        ?.copyWith(color: foreground))
-                : Icon(result.succeeded ? Icons.check : Icons.close,
-                    color: foreground),
+        SuitGem(label: label, style: style, size: 54),
+        const SizedBox(height: 6),
+        Text(
+          twoFails ? '${_roman[i]} · 2${Suits.heart}' : _roman[i],
+          style: AppText.display(
+            10,
+            color: twoFails ? AppColors.crimson : AppColors.muted,
+            spacing: 2,
           ),
         ),
-        if (note != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 4),
-            child: Text(
-              note!,
-              style: theme.textTheme.labelSmall,
-              textAlign: TextAlign.center,
-            ),
-          ),
       ],
     );
   }

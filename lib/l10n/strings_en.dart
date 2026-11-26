@@ -187,6 +187,10 @@ class EnStrings extends AppStrings {
   @override
   String rejections(int count, int max) => 'Rejected teams: $count / $max';
   @override
+  String get rejectionsLabel => 'Rejected teams';
+  @override
+  String get leaderTitle => 'Leader';
+  @override
   String currentLeader(String name) => 'Leader: $name';
   @override
   String get leaderOrder => 'Leader order';

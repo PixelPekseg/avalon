@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../l10n/app_strings.dart';
 import '../models/game.dart';
+import '../models/role.dart';
+import '../theme/app_theme.dart';
+import '../widgets/dark_scaffold.dart';
+import '../widgets/design.dart';
 import '../widgets/game_scaffold.dart';
 import '../widgets/history_view.dart';
 import '../widgets/mission_track.dart';
-import '../widgets/role_info_button.dart';
 import 'role_selection_screen.dart';
 
 /// Winner, every player's role and the full history.
@@ -17,82 +20,89 @@ class GameOverScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = AppStrings.of(context);
-    final theme = Theme.of(context);
     final state = game.state;
     final winner = state.winner!;
-    final color = teamColor(context, winner);
     final target = state.assassinTarget;
 
     return GameScaffold(
       title: s.winnerTitle(winner),
       body: ListView(
-        padding: const EdgeInsets.symmetric(vertical: 16),
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
         children: [
+          Center(
+            child: SuitGem(
+              label: Suits.forTeam(winner),
+              style: winner == Team.good ? GemStyle.success : GemStyle.fail,
+              size: 96,
+            ),
+          ),
+          const SizedBox(height: 18),
           Text(
-            s.winnerTitle(winner),
-            style: theme.textTheme.headlineLarge
-                ?.copyWith(color: color, fontWeight: FontWeight.bold),
+            caps(s.winnerTitle(winner)),
             textAlign: TextAlign.center,
+            style: AppText.display(32,
+                weight: 600, spacing: 3, color: teamColor(winner)),
           ),
-          const SizedBox(height: 8),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Text(
-              s.endReasonText(
-                state.endReason!,
-                target == null ? null : state.playerNames[target],
-              ),
-              style: theme.textTheme.titleMedium,
-              textAlign: TextAlign.center,
+          const SizedBox(height: 6),
+          Text(
+            s.endReasonText(
+              state.endReason!,
+              target == null ? null : state.playerNames[target],
             ),
+            textAlign: TextAlign.center,
+            style: AppText.body(16, color: AppColors.steelLight),
           ),
-          const SizedBox(height: 16),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: MissionTrack(state: state),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 24, 16, 4),
-            child: Text(s.allRoles, style: theme.textTheme.titleMedium),
-          ),
+          const SizedBox(height: 20),
+          MissionTrack(state: state),
+          const SuitDivider(),
+          Text(caps(s.allRoles), style: AppText.kicker(color: AppColors.steel)),
+          const SizedBox(height: 6),
           for (var i = 0; i < state.playerCount; i++)
-            ListTile(
-              dense: true,
-              title: Text(state.playerNames[i]),
-              trailing: Text(
-                s.roleName(state.roles[i]),
-                style: TextStyle(
-                  color: teamColor(context, state.roles[i].team),
-                  fontWeight: FontWeight.bold,
-                ),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 5),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 26,
+                    child: Text(Suits.forRole(state.roles[i]),
+                        style: TextStyle(
+                            fontSize: 16,
+                            color: teamColor(state.roles[i].team))),
+                  ),
+                  Expanded(
+                    child: Text(state.playerNames[i],
+                        style: AppText.display(17, spacing: 1)),
+                  ),
+                  Text(
+                    s.roleName(state.roles[i]),
+                    style: AppText.display(15,
+                        color: teamColor(state.roles[i].team), spacing: 1),
+                  ),
+                ],
               ),
             ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-            child: Text(s.history, style: theme.textTheme.titleMedium),
-          ),
+          const SizedBox(height: 18),
+          Text(caps(s.history), style: AppText.kicker(color: AppColors.steel)),
           HistoryView(state: state),
         ],
       ),
-      bottom: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      bottom: ButtonStack(
         children: [
-          FilledButton.icon(
+          SlantButton(
+            label: s.playAgain,
+            icon: Icons.replay,
             onPressed: () => Navigator.of(context).pushAndRemoveUntil(
               MaterialPageRoute<void>(
                   builder: (_) => const RoleSelectionScreen()),
               (route) => route.isFirst,
             ),
-            icon: const Icon(Icons.replay),
-            label: Text(s.playAgain),
           ),
-          const SizedBox(height: 12),
-          OutlinedButton.icon(
+          SlantButton(
+            label: s.mainMenu,
+            icon: Icons.home_outlined,
+            primary: false,
             onPressed: () =>
                 Navigator.of(context).popUntil((route) => route.isFirst),
-            icon: const Icon(Icons.home),
-            label: Text(s.mainMenu),
           ),
         ],
       ),

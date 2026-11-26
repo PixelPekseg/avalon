@@ -186,6 +186,10 @@ class HuStrings extends AppStrings {
   @override
   String rejections(int count, int max) => 'Elutasítások: $count / $max';
   @override
+  String get rejectionsLabel => 'Elutasítások';
+  @override
+  String get leaderTitle => 'Vezér';
+  @override
   String currentLeader(String name) => 'Vezér: $name';
   @override
   String get leaderOrder => 'Vezérsorrend';

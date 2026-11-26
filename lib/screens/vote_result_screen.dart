@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../l10n/app_strings.dart';
 import '../models/game.dart';
-import '../models/role.dart';
 import '../models/rules.dart';
+import '../theme/app_theme.dart';
 import '../widgets/app_scope.dart';
+import '../widgets/design.dart';
 import '../widgets/game_scaffold.dart';
-import '../widgets/role_info_button.dart';
+import '../widgets/rejection_counter.dart';
 
 class VoteResultScreen extends StatelessWidget {
   const VoteResultScreen({super.key, required this.game});
@@ -16,13 +17,9 @@ class VoteResultScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = AppStrings.of(context);
-    final theme = Theme.of(context);
     final state = game.state;
     final approved = game.lastProposal!.approved;
     final gameLost = !approved && state.rejectionCount >= maxRejections;
-    final color = approved
-        ? teamColor(context, Team.good)
-        : theme.colorScheme.onSurfaceVariant;
 
     final String detail;
     if (approved) {
@@ -41,30 +38,39 @@ class VoteResultScreen extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(approved ? Icons.thumb_up : Icons.thumb_down,
-                  size: 80, color: color),
-              const SizedBox(height: 16),
-              Text(
-                approved ? s.teamApproved : s.teamRejected,
-                style: theme.textTheme.headlineMedium?.copyWith(color: color),
-                textAlign: TextAlign.center,
+              SuitGem(
+                label: approved ? Suits.spade : Suits.diamond,
+                style: approved ? GemStyle.success : GemStyle.outlinedFail,
+                size: 110,
               ),
-              const SizedBox(height: 16),
-              Text(detail,
-                  style: theme.textTheme.titleMedium,
-                  textAlign: TextAlign.center),
-              const SizedBox(height: 8),
-              Text(s.rejections(state.rejectionCount, maxRejections),
-                  textAlign: TextAlign.center),
+              const SizedBox(height: 24),
+              Text(
+                caps(approved ? s.teamApproved : s.teamRejected),
+                textAlign: TextAlign.center,
+                style: AppText.display(
+                  30,
+                  weight: 600,
+                  spacing: 3,
+                  color: approved ? AppColors.text : AppColors.crimson,
+                ),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                detail,
+                textAlign: TextAlign.center,
+                style: AppText.body(17, color: AppColors.steelLight),
+              ),
+              const SuitDivider(),
+              RejectionCounter(count: state.rejectionCount),
             ],
           ),
         ),
       ),
-      bottom: FilledButton.icon(
+      bottom: SlantButton(
+        label: s.next,
+        icon: Icons.arrow_forward,
         onPressed: () =>
             AppScope.read(context).act((g) => g.continueAfterVote()),
-        icon: const Icon(Icons.arrow_forward),
-        label: Text(s.next),
       ),
     );
   }

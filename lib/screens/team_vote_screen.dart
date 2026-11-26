@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 import '../l10n/app_strings.dart';
 import '../models/game.dart';
 import '../models/rules.dart';
+import '../theme/app_theme.dart';
 import '../widgets/app_scope.dart';
+import '../widgets/dark_scaffold.dart';
+import '../widgets/design.dart';
 import '../widgets/game_scaffold.dart';
 
 /// The table votes live; the phone only records whether the team passed.
@@ -15,55 +18,69 @@ class TeamVoteScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = AppStrings.of(context);
-    final theme = Theme.of(context);
     final state = game.state;
     final lastChance = state.rejectionCount == maxRejections - 1;
 
     return GameScaffold(
       title: s.voteTitle,
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
         children: [
-          Text(s.voteInstructions,
-              style: theme.textTheme.titleMedium, textAlign: TextAlign.center),
-          const SizedBox(height: 24),
-          Text(s.proposedTeam,
-              style: theme.textTheme.labelLarge, textAlign: TextAlign.center),
-          const SizedBox(height: 8),
-          for (final p in state.currentTeam)
-            Text(state.playerNames[p],
-                style: theme.textTheme.headlineSmall,
-                textAlign: TextAlign.center),
-          const SizedBox(height: 8),
-          Text(s.leaderLabel(state.playerNames[state.currentLeader]),
-              textAlign: TextAlign.center),
+          Text(
+            s.voteInstructions,
+            textAlign: TextAlign.center,
+            style: AppText.body(16, color: AppColors.steelLight),
+          ),
+          const SizedBox(height: 20),
+          FramedPanel(
+            suit: Suits.spade,
+            allCorners: false,
+            child: Column(
+              children: [
+                Kicker(s.proposedTeam),
+                const SizedBox(height: 10),
+                for (final p in state.currentTeam)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 2),
+                    child: Text(
+                      caps(state.playerNames[p]),
+                      textAlign: TextAlign.center,
+                      style: AppText.display(24, weight: 600, spacing: 2),
+                    ),
+                  ),
+                const SizedBox(height: 10),
+                Text(
+                  '${Suits.crown}  ${s.leaderLabel(state.playerNames[state.currentLeader])}',
+                  style:
+                      AppText.display(13, color: AppColors.steel, spacing: 1),
+                ),
+              ],
+            ),
+          ),
           if (lastChance) ...[
-            const SizedBox(height: 24),
+            const SizedBox(height: 18),
             Text(
               s.lastChanceWarning,
-              style: theme.textTheme.titleMedium
-                  ?.copyWith(color: theme.colorScheme.error),
               textAlign: TextAlign.center,
+              style: AppText.display(16, color: AppColors.crimson, spacing: 1),
             ),
           ],
         ],
       ),
-      bottom: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      bottom: ButtonStack(
         children: [
-          FilledButton.icon(
+          SlantButton(
+            label: s.teamApproved,
+            icon: Icons.thumb_up,
             onPressed: () =>
                 AppScope.read(context).act((g) => g.recordVote(approved: true)),
-            icon: const Icon(Icons.thumb_up),
-            label: Text(s.teamApproved),
           ),
-          const SizedBox(height: 12),
-          OutlinedButton.icon(
+          SlantButton(
+            label: s.teamRejected,
+            icon: Icons.thumb_down,
+            primary: false,
             onPressed: () => AppScope.read(context)
                 .act((g) => g.recordVote(approved: false)),
-            icon: const Icon(Icons.thumb_down),
-            label: Text(s.teamRejected),
           ),
         ],
       ),

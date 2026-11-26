@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../l10n/app_strings.dart';
 import '../screens/rulebook_screen.dart';
+import '../theme/app_theme.dart';
 import 'app_scope.dart';
+import 'dark_scaffold.dart';
 
-/// Common frame for every in-game screen: title, undo, rulebook and a menu to
+/// Frame for every in-game screen: title, undo, rulebook and a button to
 /// leave the game, plus an optional bottom area for the main buttons.
 class GameScaffold extends StatelessWidget {
   const GameScaffold({
@@ -23,16 +25,16 @@ class GameScaffold extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(s.quitToMenu),
+        title: Text(caps(s.quitToMenu)),
         content: Text(s.quitToMenuMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: Text(s.cancel),
+            child: Text(caps(s.cancel)),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: Text(s.yes),
+            child: Text(caps(s.yes)),
           ),
         ],
       ),
@@ -48,44 +50,31 @@ class GameScaffold extends StatelessWidget {
     final controller = AppScope.of(context);
     final canUndo = controller.game?.canUndo ?? false;
 
-    return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        title: Text(title),
-        actions: [
-          if (canUndo)
-            IconButton(
-              tooltip: s.undo,
-              icon: const Icon(Icons.undo),
-              onPressed: () => AppScope.read(context).undo(),
-            ),
+    return DarkScaffold(
+      showBack: false,
+      title: title,
+      actions: [
+        if (canUndo)
           IconButton(
-            tooltip: s.rulebook,
-            icon: const Icon(Icons.menu_book),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const RulebookScreen()),
-            ),
+            tooltip: s.undo,
+            icon: const Icon(Icons.undo),
+            onPressed: () => AppScope.read(context).undo(),
           ),
-          IconButton(
-            tooltip: s.quitToMenu,
-            icon: const Icon(Icons.home_outlined),
-            onPressed: () => _quit(context),
+        IconButton(
+          tooltip: s.rulebook,
+          icon: const Icon(Icons.menu_book_outlined),
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const RulebookScreen()),
           ),
-        ],
-      ),
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(child: body),
-            if (bottom != null)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                child: bottom,
-              ),
-          ],
         ),
-      ),
+        IconButton(
+          tooltip: s.quitToMenu,
+          icon: const Icon(Icons.home_outlined),
+          onPressed: () => _quit(context),
+        ),
+      ],
+      body: body,
+      bottom: bottom,
     );
   }
 }
