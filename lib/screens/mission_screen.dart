@@ -22,97 +22,114 @@ class MissionScreen extends StatelessWidget {
 
     return GameScaffold(
       title: s.missionTitle(state.currentMissionIndex + 1),
-      body: PassPhoneGate(
+      body: _CardTurn(
         key: ValueKey('card-${state.currentMissionIndex}-${state.cardsPlayed}'),
         playerName: state.playerNames[player],
         progress: s.cardsProgress(state.cardsPlayed, state.currentTeam.length),
-        secretBuilder: (context, hide) => _CardChooser(
-          playerName: state.playerNames[player],
-          canFail: game.canPlayFail(player),
-        ),
+        canFail: game.canPlayFail(player),
       ),
     );
   }
 }
 
-class _CardChooser extends StatefulWidget {
-  const _CardChooser({required this.playerName, required this.canFail});
+/// One team member's turn: the face-down gate, then the card choice.
+class _CardTurn extends StatefulWidget {
+  const _CardTurn({
+    super.key,
+    required this.playerName,
+    required this.progress,
+    required this.canFail,
+  });
 
   final String playerName;
+  final String progress;
   final bool canFail;
 
   @override
-  State<_CardChooser> createState() => _CardChooserState();
+  State<_CardTurn> createState() => _CardTurnState();
 }
 
-class _CardChooserState extends State<_CardChooser> {
+class _CardTurnState extends State<_CardTurn> {
   bool? _success;
 
   @override
   Widget build(BuildContext context) {
     final s = AppStrings.of(context);
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Expanded(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-            children: [
-              Kicker(s.chooseCard),
-              Text(
-                caps(widget.playerName),
-                textAlign: TextAlign.center,
-                style: AppText.display(34, weight: 600, spacing: 2),
-              ),
-              const SizedBox(height: 20),
-              Row(
-                children: [
-                  Expanded(
-                    child: _MissionCard(
-                      label: s.success,
-                      suit: Suits.spade,
-                      evil: false,
-                      selected: _success == true,
-                      onTap: () => setState(() => _success = true),
+    return PassPhoneGate(
+      playerName: widget.playerName,
+      progress: widget.progress,
+      revealedKicker: s.chooseCard,
+      cardFace: (context) => DecoratedBox(
+        decoration: BoxDecoration(
+          color: AppColors.panel,
+          border: Border.all(color: AppColors.line),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Center(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: SizedBox(
+                width: 330,
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: _MissionCard(
+                        label: s.success,
+                        suit: Suits.spade,
+                        evil: false,
+                        selected: _success == true,
+                        onTap: () => setState(() => _success = true),
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: _MissionCard(
-                      label: s.fail,
-                      suit: Suits.heart,
-                      evil: true,
-                      selected: _success == false,
-                      onTap: widget.canFail
-                          ? () => setState(() => _success = false)
-                          : null,
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: _MissionCard(
+                        label: s.fail,
+                        suit: Suits.heart,
+                        evil: true,
+                        selected: _success == false,
+                        onTap: widget.canFail
+                            ? () => setState(() => _success = false)
+                            : null,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              if (!widget.canFail) ...[
-                const SizedBox(height: 16),
-                Text(
-                  s.goodCannotFail,
-                  textAlign: TextAlign.center,
-                  style: AppText.body(15, color: AppColors.muted, italic: true),
+                  ],
                 ),
-              ],
-            ],
+              ),
+            ),
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-          child: SlantButton(
-            label: s.submitCard,
-            onPressed: _success == null
-                ? null
-                : () => AppScope.read(context)
-                    .act((g) => g.playCard(success: _success!)),
+      ),
+      below: widget.canFail
+          ? null
+          : (context) => Text(
+                s.goodCannotFail,
+                textAlign: TextAlign.center,
+                style: AppText.body(15, color: AppColors.muted, italic: true),
+              ),
+      buttons: (context, hide) => Row(
+        children: [
+          Expanded(
+            child: SlantButton(
+              label: s.hide,
+              primary: false,
+              onPressed: hide,
+            ),
           ),
-        ),
-      ],
+          const SizedBox(width: 10),
+          Expanded(
+            child: SlantButton(
+              label: s.submitCard,
+              onPressed: _success == null
+                  ? null
+                  : () => AppScope.read(context)
+                      .act((g) => g.playCard(success: _success!)),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

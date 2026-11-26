@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Source of the app icon ("Crown medallion"). Rendered to PNGs for iOS and Android. -->
+  <defs>
+    <path id="spade" d="M50 6 C50 6 10 38 10 59 C10 74 25 82 38 75 C42 73 45 70 47 66 C46 77 42 86 33 93 L67 93 C58 86 54 77 53 66 C55 70 58 73 62 75 C75 82 90 74 90 59 C90 38 50 6 50 6 Z"/>
+    <path id="heart" d="M50 90 C50 90 8 61 8 34 C8 19 20 9 33 9 C41 9 47 14 50 21 C53 14 59 9 67 9 C80 9 92 19 92 34 C92 61 50 90 50 90 Z"/>
+    <path id="diamond" d="M50 4 L84 50 L50 96 L16 50 Z"/>
+    <g id="club">
+      <circle cx="50" cy="28" r="19"/><circle cx="28" cy="58" r="19"/><circle cx="72" cy="58" r="19"/>
+      <path d="M46 52 L54 52 C54 74 58 84 67 93 L33 93 C42 84 46 74 46 52 Z"/>
+    </g>
+    <g id="crown">
+      <path d="M14 74 L8 28 L31 48 L50 14 L69 48 L92 28 L86 74 Z"/>
+      <rect x="14" y="79" width="72" height="10"/>
+      <circle cx="8" cy="24" r="5"/><circle cx="50" cy="10" r="5"/><circle cx="92" cy="24" r="5"/>
+    </g>
+    <pattern id="stripes" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="4" height="22" fill="rgba(255,255,255,0.025)"/>
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="0%" r="90%">
+      <stop offset="0" stop-color="#C3142F" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#C3142F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="#0A0A0B"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+  <rect width="1024" height="1024" fill="url(#stripes)"/>
+  <g transform="translate(512 512) rotate(45)">
+    <rect x="-250" y="-250" width="500" height="500" fill="#16171B" stroke="#3A3D44" stroke-width="8"/>
+    <rect x="-205" y="-205" width="410" height="410" fill="none" stroke="#C3142F" stroke-width="7"/>
+  </g>
+  <use href="#crown" transform="translate(392 392) scale(2.4)" fill="#F2F4F7"/>
+  <use href="#spade" transform="translate(472 66) scale(.8)" fill="#C9CED6"/>
+  <use href="#club" transform="translate(472 878) scale(.8)" fill="#C9CED6"/>
+  <use href="#diamond" transform="translate(66 472) scale(.8)" fill="#C3142F"/>
+  <use href="#heart" transform="translate(878 472) scale(.8)" fill="#C3142F"/>
+</svg>

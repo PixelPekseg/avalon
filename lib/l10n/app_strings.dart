@@ -165,6 +165,13 @@ abstract class AppStrings {
   String confirmAssassination(String target);
   String get assassinate;
 
+  /// Shown above the named player while the result is held back.
+  String get assassinTargetKicker;
+  String get isThisMerlin;
+
+  /// Hint on the mission result while the cards are still turning.
+  String get tapToRevealAll;
+
   // Game over
   String winnerTitle(Team team);
   String endReasonText(EndReason reason, String? assassinTarget);

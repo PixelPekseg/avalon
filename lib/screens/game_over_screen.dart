@@ -29,11 +29,21 @@ class GameOverScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
         children: [
-          Center(
-            child: SuitGem(
-              label: Suits.forTeam(winner),
-              style: winner == Team.good ? GemStyle.success : GemStyle.fail,
-              size: 96,
+          // The verdict lands after the assassination's suspense.
+          TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0, end: 1),
+            duration: const Duration(milliseconds: 900),
+            curve: Curves.easeOutBack,
+            builder: (context, t, child) => Opacity(
+              opacity: t.clamp(0, 1),
+              child: Transform.scale(scale: 0.4 + 0.6 * t, child: child),
+            ),
+            child: Center(
+              child: SuitGem(
+                label: Suits.forTeam(winner),
+                style: winner == Team.good ? GemStyle.success : GemStyle.fail,
+                size: 96,
+              ),
             ),
           ),
           const SizedBox(height: 18),

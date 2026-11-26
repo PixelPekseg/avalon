@@ -292,6 +292,12 @@ class EnStrings extends AppStrings {
       'Are you sure you name $target? This cannot be undone.';
   @override
   String get assassinate => 'Name them';
+  @override
+  String get assassinTargetKicker => 'The Assassin names';
+  @override
+  String get isThisMerlin => 'Is this Merlin?';
+  @override
+  String get tapToRevealAll => 'Tap to turn all cards';
 
   // Game over
   @override

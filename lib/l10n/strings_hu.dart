@@ -290,6 +290,12 @@ class HuStrings extends AppStrings {
       'Biztosan $target a célpont? Ez nem vonható vissza.';
   @override
   String get assassinate => 'Megnevezem';
+  @override
+  String get assassinTargetKicker => 'Az Orgyilkos célpontja';
+  @override
+  String get isThisMerlin => 'Ő Merlin?';
+  @override
+  String get tapToRevealAll => 'Érintsd meg az összes lap felfordításához';
 
   // Game over
   @override
