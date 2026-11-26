@@ -11,7 +11,7 @@ class EnStrings extends AppStrings {
 
   // General
   @override
-  String get appTitle => 'Round Table';
+  String get appTitle => 'Avalon';
   @override
   String get appSubtitle => 'Hidden roles for 5–10 players on a single phone';
   @override
@@ -114,8 +114,9 @@ class EnStrings extends AppStrings {
   @override
   String get playersTitle => 'Players';
   @override
-  String playerCountStatus(int count) =>
-      '$count ${count == 1 ? 'player' : 'players'} (5–10 needed)';
+  String playerCountStatus(int count, {required bool showRange}) =>
+      '$count ${count == 1 ? 'player' : 'players'}'
+      '${showRange ? ' (5–10 needed)' : ''}';
   @override
   String teamSplit(int good, int evil) => '$good good, $evil evil';
   @override

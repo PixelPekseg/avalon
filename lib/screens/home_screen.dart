@@ -183,7 +183,21 @@ class _LanguageMenu extends StatelessWidget {
     final current = Localizations.localeOf(context).languageCode;
     return PopupMenuButton<Locale>(
       tooltip: s.language,
-      icon: const Icon(Icons.language),
+      // The current language code in a thin frame instead of a globe icon.
+      child: Padding(
+        padding: const EdgeInsets.all(8),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(10, 5, 8, 5),
+          decoration: BoxDecoration(
+            color: AppColors.panel.withValues(alpha: 0.6),
+            border: Border.all(color: AppColors.lineStrong),
+          ),
+          child: Text(
+            current.toUpperCase(),
+            style: AppText.display(13, color: AppColors.steelLight, spacing: 2),
+          ),
+        ),
+      ),
       onSelected: (locale) => AppScope.read(context).setLocale(locale),
       itemBuilder: (context) => [
         for (final locale in AppStrings.supportedLocales)

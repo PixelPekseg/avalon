@@ -79,7 +79,10 @@ abstract class AppStrings {
 
   // Players
   String get playersTitle;
-  String playerCountStatus(int count);
+
+  /// Player count under the list. [showRange] adds the allowed range; it is
+  /// only shown while the count is not yet valid.
+  String playerCountStatus(int count, {required bool showRange});
   String teamSplit(int good, int evil);
   String get savedNames;
   String get savedNamesHint;

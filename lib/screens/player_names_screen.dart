@@ -110,7 +110,8 @@ class _PlayerNamesScreenState extends State<PlayerNamesScreen> {
     final count = _players.length;
     final isFull = count >= maxPlayers;
 
-    String status = s.playerCountStatus(count);
+    String status =
+        s.playerCountStatus(count, showRange: !isValidPlayerCount(count));
     if (isValidPlayerCount(count)) {
       status += ' · ${s.teamSplit(goodCountFor(count), evilCountFor(count))}';
     }

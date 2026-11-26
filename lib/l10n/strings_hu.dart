@@ -11,7 +11,7 @@ class HuStrings extends AppStrings {
 
   // General
   @override
-  String get appTitle => 'Kerekasztal';
+  String get appTitle => 'Avalon';
   @override
   String get appSubtitle => 'Rejtett szerepek 5–10 főre, egyetlen telefonnal';
   @override
@@ -114,7 +114,8 @@ class HuStrings extends AppStrings {
   @override
   String get playersTitle => 'Játékosok';
   @override
-  String playerCountStatus(int count) => '$count játékos (5–10 kell)';
+  String playerCountStatus(int count, {required bool showRange}) =>
+      showRange ? '$count játékos (5–10 kell)' : '$count játékos';
   @override
   String teamSplit(int good, int evil) => '$good jó, $evil gonosz';
   @override
