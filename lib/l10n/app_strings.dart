@@ -44,7 +44,6 @@ abstract class AppStrings {
 
   // General
   String get appTitle;
-  String get appSubtitle;
   String get next;
   String get cancel;
   String get close;

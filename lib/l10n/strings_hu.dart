@@ -13,8 +13,6 @@ class HuStrings extends AppStrings {
   @override
   String get appTitle => 'Avalon';
   @override
-  String get appSubtitle => 'Rejtett szerepek 5–10 főre, egyetlen telefonnal';
-  @override
   String get next => 'Tovább';
   @override
   String get cancel => 'Mégse';

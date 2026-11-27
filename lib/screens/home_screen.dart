@@ -74,12 +74,6 @@ class HomeScreen extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: AppText.display(34, weight: 600, spacing: 4),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  s.appSubtitle,
-                  textAlign: TextAlign.center,
-                  style: AppText.body(16, color: AppColors.steel, italic: true),
-                ),
                 const SuitDivider(),
               ],
             ),

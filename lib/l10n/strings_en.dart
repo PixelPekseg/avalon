@@ -13,8 +13,6 @@ class EnStrings extends AppStrings {
   @override
   String get appTitle => 'Avalon';
   @override
-  String get appSubtitle => 'Hidden roles for 5–10 players on a single phone';
-  @override
   String get next => 'Next';
   @override
   String get cancel => 'Cancel';
