@@ -253,7 +253,8 @@ class DeStrings extends AppStrings {
   @override
   String get fail => 'Fehlschlag';
   @override
-  String get goodCannotFail => 'Als Guter kannst du nur Erfolg spielen.';
+  String get goodCannotFail =>
+      'Als Guter kannst du die Mission nicht sabotieren.';
   @override
   String get submitCard => 'Karte abgeben';
   @override

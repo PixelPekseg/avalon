@@ -201,15 +201,20 @@ class _PlayerNamesScreenState extends State<PlayerNamesScreen> {
           for (var i = 0; i < _players.length; i++)
             Padding(
               padding: const EdgeInsets.only(bottom: 6),
-              child: ListTile(
-                tileColor: AppColors.panel,
+              // The row's own Material: a ListTile background is otherwise
+              // painted on the page's Material, outside the list's clipping,
+              // and shows through the buttons below when the list scrolls.
+              child: Material(
+                color: AppColors.panel,
                 shape: Border.all(color: AppColors.line),
-                leading: SuitGem(label: '${i + 1}', size: 34),
-                title: Text(_players[i]),
-                trailing: IconButton(
-                  tooltip: s.removePlayerTooltip,
-                  icon: const Icon(Icons.close),
-                  onPressed: () => _removePlayer(_players[i]),
+                child: ListTile(
+                  leading: SuitGem(label: '${i + 1}', size: 34),
+                  title: Text(_players[i]),
+                  trailing: IconButton(
+                    tooltip: s.removePlayerTooltip,
+                    icon: const Icon(Icons.close),
+                    onPressed: () => _removePlayer(_players[i]),
+                  ),
                 ),
               ),
             ),

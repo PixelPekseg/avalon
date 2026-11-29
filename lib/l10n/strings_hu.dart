@@ -250,7 +250,7 @@ class HuStrings extends AppStrings {
   @override
   String get fail => 'Kudarc';
   @override
-  String get goodCannotFail => 'Jóként csak Sikert adhatsz.';
+  String get goodCannotFail => 'Jóként nem szabotálhatod a küldetést.';
   @override
   String get submitCard => 'Leadom';
   @override

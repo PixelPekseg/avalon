@@ -250,7 +250,8 @@ class EnStrings extends AppStrings {
   @override
   String get fail => 'Fail';
   @override
-  String get goodCannotFail => 'As a good player you can only play Success.';
+  String get goodCannotFail =>
+      'As a good player you cannot sabotage the mission.';
   @override
   String get submitCard => 'Play card';
   @override
