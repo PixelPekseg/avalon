@@ -363,8 +363,6 @@ class HuStrings extends AppStrings {
         RuleSection(
           'Létszámok',
           [
-            'Hány jó és hány gonosz van, és az 1–5. küldetésre hány játékost '
-                'kell küldeni.',
             '* 7 vagy több játékosnál a 4. küldetés csak 2 kudarc lappal bukik '
                 'el.',
           ],

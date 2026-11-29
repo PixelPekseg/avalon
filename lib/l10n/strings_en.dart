@@ -364,8 +364,6 @@ class EnStrings extends AppStrings {
         RuleSection(
           'Player counts',
           [
-            'How many good and evil players there are, and how many players '
-                'go on missions 1–5.',
             '* With 7 or more players the 4th mission fails only with 2 fail '
                 'cards.',
           ],
