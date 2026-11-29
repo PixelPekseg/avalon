@@ -19,7 +19,7 @@
 - A játékállapot legyen JSON-ná alakítható, és mentődjön, hogy bezárás után folytatható legyen.
 - A felület többnyelvű, a nyelv választható. Egyelőre csak a magyar fordítás készül el.
 - A kódban minden angol: azonosítók, kommentek, hibaüzenetek, tesztek. A felhasználónak szóló szöveg csak a fordítási fájlokban lehet, a `lib/models/` mappában nem.
-- Álló tájolás, telefonra optimalizálva; működjön kis és nagy kijelzőn is. Széles ablakban az app telefonszélességű sávban jelenik meg (`PhoneFrame`).
+- Álló telefonra tervezve, de minden képernyőn (kis és nagy telefon, tablet, laptop) igazodjon a mérethez: a felület arányosan skálázódik (`AdaptiveScale`), a háttér kitölti az ablakot, a tartalom pedig egy olvasható szélességű középső oszlopban van (`ContentColumn`). Lásd: `lib/widgets/responsive.dart`.
 - Webes fájlok: `web/` (`index.html`, `manifest.json`, ikonok). Az ikonok forrása: `assets/icon/app_icon.svg`.
 - Éles build: `flutter build web --release --no-web-resources-cdn` (minden fájl a saját tárhelyről töltődik, nem külső CDN-ről).
 

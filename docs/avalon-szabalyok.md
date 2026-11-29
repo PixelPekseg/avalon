@@ -67,7 +67,7 @@ Függőségek:
 
 # Játékmenet az egytelefonos appban
 
-Az app webes alkalmazás: böngészőben fut, telepítés nélkül, és a kezdőképernyőre is feltehető. Egyetlen telefonon játsszák, amit a játékosok körbeadnak. Nagy képernyőn (pl. számítógépen) is telefonszélességben jelenik meg.
+Az app webes alkalmazás: böngészőben fut, telepítés nélkül, és a kezdőképernyőre is feltehető. Egyetlen telefonon játsszák, amit a játékosok körbeadnak. A felület igazodik a képernyőhöz: telefonon, tableten és laptopon is kitölti az ablakot, és arányosan nagyobb lesz, ahol van hely.
 
 ## 0. Kezdőképernyő
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'design.dart';
+import 'responsive.dart';
 
 /// Page frame used by every screen: background, title bar, scrollable body
 /// and an optional bottom area for the main buttons.
@@ -36,11 +37,17 @@ class DarkScaffold extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(child: body),
+              Expanded(child: ContentColumn(child: body)),
               if (bottom != null)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-                  child: bottom,
+                Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                        maxWidth: Responsive.contentMaxWidth),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+                      child: bottom,
+                    ),
+                  ),
                 ),
             ],
           ),

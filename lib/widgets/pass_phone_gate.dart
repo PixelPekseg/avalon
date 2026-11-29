@@ -126,20 +126,25 @@ class _PassPhoneGateState extends State<PassPhoneGate>
                             style: AppText.display(36, weight: 600, spacing: 3),
                           ),
                           const SizedBox(height: 16),
-                          SizedBox(
-                            height: cardHeight,
-                            child: _TurningCard(
-                              turn: t,
-                              back: const LatticeBox(
-                                child: SuitGem(
-                                  label: Suits.spade,
-                                  style: GemStyle.outlinedFail,
-                                  size: 92,
+                          // Keeps card proportions on wide, short screens.
+                          Center(
+                            child: SizedBox(
+                              height: cardHeight,
+                              width: math.min(
+                                  constraints.maxWidth - 40, cardHeight * 0.9),
+                              child: _TurningCard(
+                                turn: t,
+                                back: const LatticeBox(
+                                  child: SuitGem(
+                                    label: Suits.spade,
+                                    style: GemStyle.outlinedFail,
+                                    size: 92,
+                                  ),
                                 ),
+                                face: secretUp
+                                    ? widget.cardFace(context)
+                                    : const SizedBox.shrink(),
                               ),
-                              face: secretUp
-                                  ? widget.cardFace(context)
-                                  : const SizedBox.shrink(),
                             ),
                           ),
                           const SizedBox(height: 16),
