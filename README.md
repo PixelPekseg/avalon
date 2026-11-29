@@ -23,4 +23,8 @@ flutter analyze && flutter test
 flutter build web --release --no-web-resources-cdn
 ```
 
-Az eredmény a `build/web/` mappában van; ennek a tartalmát kell feltölteni a statikus tárhelyre.
+Az eredmény a `build/web/` mappában van.
+
+## Közzététel
+
+Az oldal GitHub Pages-en fut: https://avalon.pixelpekseg.com. Minden `main` ágra történő push után a [deploy workflow](.github/workflows/deploy.yml) lefuttatja az ellenőrzéseket, buildel, és publikál.

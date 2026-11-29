@@ -5,7 +5,7 @@
 - A kód és a csomag neve (`kerekasztal`) belső név; a felhasználó „Avalon” néven látja.
 - A teljes szabályrendszer és a képernyők sorrendje: `docs/avalon-szabalyok.md`. Ez az elsődleges specifikáció, ettől ne térj el egyeztetés nélkül.
 - A Tó Úrnője kiegészítés NEM része a játéknak.
-- Az app statikus fájlokként van kiszolgálva (statikus tárhely, saját domain). Betöltés után nincs szerver és nincs hálózati kommunikáció, minden a böngészőben fut.
+- Az app statikus fájlokként van kiszolgálva: GitHub Pages, https://avalon.pixelpekseg.com. A `main` ágra pusholva a `.github/workflows/deploy.yml` automatikusan buildel és publikál. Betöltés után nincs szerver és nincs hálózati kommunikáció, minden a böngészőben fut.
 
 ## Technikai irányelvek
 - Flutter stable, Material 3. Csak a feltétlenül szükséges csomagokat használd (pl. `shared_preferences` a mentéshez); új csomag felvétele előtt kérdezz.

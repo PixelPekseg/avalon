@@ -19,7 +19,17 @@
 
   <link rel="icon" type="image/png" href="favicon.png">
 
-  <title>Avalon</title>
+  <title>Avalon – rejtett szerepes társasjáték egy telefonon</title>
+  <link rel="canonical" href="https://avalon.pixelpekseg.com/">
+
+  <!-- Link previews (Messenger, Facebook, Viber, ...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://avalon.pixelpekseg.com/">
+  <meta property="og:title" content="Avalon – rejtett szerepes társasjáték egy telefonon">
+  <meta property="og:description" content="Avalon-szerű társasjáték 5–10 főre, egyetlen körbeadott telefonnal. Ingyenes, telepítés nélkül, böngészőben.">
+  <meta property="og:image" content="https://avalon.pixelpekseg.com/icons/Icon-512.png">
+  <meta property="og:locale" content="hu_HU">
+  <meta name="twitter:card" content="summary">
   <link rel="manifest" href="manifest.json">
 
   <style>
@@ -34,11 +44,20 @@
       width: 96px; height: 96px; border-radius: 22%;
       animation: pulse 1.4s ease-in-out infinite;
     }
+    noscript { display: block; color: #C9CED6; font-family: Georgia, serif; max-width: 480px; margin: 40px auto; padding: 0 20px; }
     @keyframes pulse { 50% { opacity: .45; transform: scale(.94); } }
   </style>
 </head>
 <body>
   <div id="loading"><img src="icons/Icon-192.png" alt=""></div>
+  <noscript>
+    <h1>Avalon – rejtett szerepes társasjáték egy telefonon</h1>
+    <p>Avalon-szerű társasjáték 5–10 főre. A jók küldetéseket teljesítenek,
+      a gonoszok titokban szabotálják őket. Az app kiosztja a titkos
+      szerepeket, vezeti a küldetéseket és a merényletet, a telefont pedig
+      körbeadjátok. Ingyenes, telepítés nélkül, böngészőben fut.</p>
+    <p>A játékhoz engedélyezd a JavaScriptet.</p>
+  </noscript>
   <script>
     window.addEventListener('flutter-first-frame', function () {
       var el = document.getElementById('loading');
