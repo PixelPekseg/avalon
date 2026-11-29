@@ -16,6 +16,7 @@ import 'package:kerekasztal/screens/rulebook_screen.dart';
 import 'package:kerekasztal/services/app_controller.dart';
 import 'package:kerekasztal/services/app_storage.dart';
 import 'package:kerekasztal/theme/app_theme.dart';
+import 'package:kerekasztal/widgets/design.dart';
 
 /// Drives the app through its screens by tapping, the way players do.
 void main() {
@@ -323,6 +324,42 @@ void main() {
       await tester.pumpAndSettle();
       await tapText(tester, caps(s.proposeTeam));
       expect(find.text(caps(s.twoFailsNeeded)), findsOneWidget);
+    });
+
+    testWidgets('fail cards are turned over last', (tester) async {
+      final controller = await startOnBoard(tester);
+      final roles = controller.game!.state.roles;
+      // Evil players first, so the team has fail cards.
+      final team = [
+        for (var i = 0; i < roles.length; i++)
+          if (!roles[i].isGood) i,
+        for (var i = 0; i < roles.length; i++)
+          if (roles[i].isGood) i,
+      ];
+      await controller.act((g) => g.startTeamSelection());
+      await controller
+          .act((g) => g.proposeTeam(team.take(g.requiredTeamSize).toList()));
+      await controller.act((g) => g.recordVote(approved: true));
+      await controller.act((g) => g.continueAfterVote());
+      while (controller.game!.state.phase == GamePhase.mission) {
+        final g = controller.game!;
+        final success = roles[g.currentCardPlayer].isGood;
+        await controller.act((g) => g.playCard(success: success));
+      }
+      await tester.pumpAndSettle();
+      await tapText(tester, caps(s.showMissionResult));
+
+      final result = controller.game!.lastMission!;
+      expect(result.failCount, greaterThan(0));
+      final labels = [
+        for (final gem in tester.widgetList<SuitGem>(find.descendant(
+            of: find.byType(Wrap), matching: find.byType(SuitGem))))
+          gem.label,
+      ];
+      expect(labels, [
+        for (var i = 0; i < result.successCount; i++) Suits.spade,
+        for (var i = 0; i < result.failCount; i++) Suits.heart,
+      ]);
     });
 
     testWidgets('the language can be switched during the game', (tester) async {

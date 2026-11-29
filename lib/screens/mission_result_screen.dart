@@ -13,9 +13,9 @@ import '../widgets/mission_track.dart';
 /// Shows only how many success and fail cards were played, never by whom.
 ///
 /// First a waiting view asks to hold the phone so everyone can see it. Then
-/// the cards are shuffled and turned over one by one for suspense. The order
-/// is random on every showing, so it carries no information about who played
-/// which card.
+/// the cards are turned over one by one for suspense: all successes first,
+/// the fails last. The order only depends on the counts, so it carries no
+/// information about who played which card.
 class MissionResultScreen extends StatefulWidget {
   const MissionResultScreen({super.key, required this.game});
 
@@ -32,7 +32,7 @@ class _MissionResultScreenState extends State<MissionResultScreen>
   static const _turn = 600; // ms one card takes to turn
   static const _verdict = 700; // ms for the verdict to fade in
 
-  /// true = success, false = fail, in shuffled order.
+  /// true = success, false = fail; fails come last.
   late final List<bool> _cards;
   late final AnimationController _reveal;
   late final int _totalMs;
@@ -44,7 +44,7 @@ class _MissionResultScreenState extends State<MissionResultScreen>
     _cards = [
       for (var i = 0; i < result.successCount; i++) true,
       for (var i = 0; i < result.failCount; i++) false,
-    ]..shuffle();
+    ];
     _totalMs = _lead + _cards.length * _perCard + _verdict;
     _reveal = AnimationController(
       vsync: this,

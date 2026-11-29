@@ -112,7 +112,7 @@ A köztes képernyő, ezt mindenki láthatja.
 
 - A telefon csak a csapattagokhoz kerül, egymás után: „Add át: **Béla**” → Siker / Kudarc.
 - Jó karakternél a Kudarc gomb le van tiltva, de ezt csak az látja, akinél épp a telefon van.
-- Az utolsó lap után egy várakozó képernyő jön: „Tartsd úgy a telefont, hogy mindenki lássa. Az eredmények sorrendjét megkevertük.” A **Küldetés eredménye** gombra a megkevert lapok egyesével, 2 másodpercenként fordulnak fel.
+- Az utolsó lap után egy várakozó képernyő jön: „Tartsd úgy a telefont, hogy mindenki lássa. Az eredmények sorrendjét megkevertük.” A **Küldetés eredménye** gombra a lapok egyesével, 2 másodpercenként fordulnak fel: előbb a sikerek, a szabotázsok (kudarcok) mindig utoljára.
 - Végül az app kiírja: „2 siker, 1 kudarc → a küldetés elbukott”. Azt nem mutatja meg, ki melyik lapot adta.
 
 ## 7. Merénylet
