@@ -44,6 +44,30 @@ class KerekasztalApp extends StatelessWidget {
           theme: buildAppTheme(),
           themeMode: ThemeMode.dark,
           home: const HomeScreen(),
+          builder: (context, child) => PhoneFrame(child: child!),
+        ),
+      ),
+    );
+  }
+}
+
+/// Keeps the app phone-sized in wide browser windows (desktop, tablet in
+/// landscape): the game is designed for a phone held upright.
+class PhoneFrame extends StatelessWidget {
+  const PhoneFrame({super.key, required this.child});
+
+  static const double maxWidth = 480;
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return ColoredBox(
+      color: const Color(0xFF050506),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: maxWidth),
+          child: ClipRect(child: child),
         ),
       ),
     );

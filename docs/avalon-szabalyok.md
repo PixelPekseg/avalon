@@ -67,10 +67,12 @@ Függőségek:
 
 # Játékmenet az egytelefonos appban
 
+Az app webes alkalmazás: böngészőben fut, telepítés nélkül, és a kezdőképernyőre is feltehető. Egyetlen telefonon játsszák, amit a játékosok körbeadnak. Nagy képernyőn (pl. számítógépen) is telefonszélességben jelenik meg.
+
 ## 0. Kezdőképernyő
 
 - Két fő gomb: **Új játék** és **Szabálykönyv**. Ha van félbehagyott játék, a **Játék folytatása** gomb is megjelenik.
-- Itt lehet nyelvet választani (magyar, angol). Alapból a telefon nyelvét követi, ha az nem támogatott, angol.
+- Itt lehet nyelvet választani (magyar, angol). Alapból a böngésző nyelvét követi, ha az nem támogatott, angol.
 
 ## 1. Beállítás
 

@@ -16,20 +16,5 @@ coverage/
 # macOS
 .DS_Store
 
-# iOS
-ios/Pods/
-ios/.symlinks/
-ios/Flutter/Generated.xcconfig
-ios/Flutter/flutter_export_environment.sh
-ios/Flutter/ephemeral/
-**/xcuserdata/
-
-# Android
-android/.gradle/
-android/local.properties
-android/key.properties
-*.jks
-*.keystore
-
 # Claude Code local settings
 .claude/settings.local.json

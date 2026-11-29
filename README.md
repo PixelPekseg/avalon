@@ -1,17 +1,26 @@
-# kerekasztal
+# Avalon
 
-A new Flutter project.
+Avalon-szerű rejtett szerepes társasjáték 5–10 főre, egyetlen körbeadott telefonnal. Flutter webes alkalmazás, böngészőben fut, telepítés nélkül.
 
-## Getting Started
+- Szabályok és képernyők: [docs/avalon-szabalyok.md](docs/avalon-szabalyok.md)
+- Fejlesztési irányelvek: [CLAUDE.md](CLAUDE.md)
 
-This project is a starting point for a Flutter application.
+## Futtatás fejlesztés közben
 
-A few resources to get you started if this is your first Flutter project:
+```bash
+flutter run -d chrome
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Ellenőrzés
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter analyze && flutter test
+```
+
+## Éles build
+
+```bash
+flutter build web --release --no-web-resources-cdn
+```
+
+Az eredmény a `build/web/` mappában van; ennek a tartalmát kell feltölteni a statikus tárhelyre.
