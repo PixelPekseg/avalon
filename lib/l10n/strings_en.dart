@@ -197,8 +197,8 @@ class EnStrings extends AppStrings {
   String get leaderTitle => 'Leader';
   @override
   String boardInstruction(int teamSize, String leader, String button) =>
-      'The next mission needs $teamSize players. $leader picks them, then '
-      'taps “$button”.';
+      'The next mission needs $teamSize players. $leader picks them and, '
+      'after the discussion, taps “$button”.';
   @override
   String currentLeader(String name) => 'Leader: $name';
   @override

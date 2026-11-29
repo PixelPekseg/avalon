@@ -198,7 +198,7 @@ class HuStrings extends AppStrings {
   @override
   String boardInstruction(int teamSize, String leader, String button) =>
       'A következő küldetésre $teamSize embert kell küldenetek. $leader '
-      'jelölje ki őket, majd nyomjon a „$button” gombra.';
+      'jelölje ki őket, majd a vita után nyomjon a „$button” gombra.';
   @override
   String currentLeader(String name) => 'Vezér: $name';
   @override
