@@ -13,11 +13,11 @@
   - `lib/models/` – szerepek, szabálytáblázatok, játékállapot (tiszta Dart, Flutter-függőség nélkül)
   - `lib/screens/` – képernyőnként egy fájl
   - `lib/widgets/` – közös elemek (pl. „Add át a telefont” képernyő)
-  - `lib/l10n/` – fordítások: `app_strings.dart` (közös felület), `strings_hu.dart`, `strings_en.dart`. Új szöveg minden nyelvi fájlba kerüljön.
+  - `lib/l10n/` – fordítások: `app_strings.dart` (közös felület), `strings_hu.dart`, `strings_en.dart`, `strings_de.dart`. Új szöveg minden nyelvi fájlba kerüljön.
   - `lib/services/` – mentés (`shared_preferences`, weben a böngésző tárhelye) és az app állapota
   - `test/` – unit tesztek a játéklogikához
 - A játékállapot legyen JSON-ná alakítható, és mentődjön, hogy bezárás után folytatható legyen.
-- A felület többnyelvű, a nyelv választható. Egyelőre csak a magyar fordítás készül el.
+- A felület többnyelvű (magyar, angol, német), a nyelv a főmenüben és játék közben is váltható.
 - A kódban minden angol: azonosítók, kommentek, hibaüzenetek, tesztek. A felhasználónak szóló szöveg csak a fordítási fájlokban lehet, a `lib/models/` mappában nem.
 - Álló telefonra tervezve, de minden képernyőn (kis és nagy telefon, tablet, laptop) igazodjon a mérethez: a felület arányosan skálázódik (`AdaptiveScale`), a háttér kitölti az ablakot, a tartalom pedig egy olvasható szélességű középső oszlopban van (`ContentColumn`). Lásd: `lib/widgets/responsive.dart`.
 - Webes fájlok: `web/` (`index.html`, `manifest.json`, ikonok). Az ikonok forrása: `assets/icon/app_icon.svg`.

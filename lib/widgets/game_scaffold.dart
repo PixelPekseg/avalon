@@ -5,9 +5,10 @@ import '../screens/rulebook_screen.dart';
 import '../theme/app_theme.dart';
 import 'app_scope.dart';
 import 'dark_scaffold.dart';
+import 'language_menu.dart';
 
-/// Frame for every in-game screen: title, undo, rulebook and a button to
-/// leave the game, plus an optional bottom area for the main buttons.
+/// Frame for every in-game screen: title, undo, language, rulebook and a
+/// button to leave the game, plus an optional bottom area for the main buttons.
 class GameScaffold extends StatelessWidget {
   const GameScaffold({
     super.key,
@@ -60,6 +61,7 @@ class GameScaffold extends StatelessWidget {
             icon: const Icon(Icons.undo),
             onPressed: () => AppScope.read(context).undo(),
           ),
+        const LanguageMenu(compact: true),
         IconButton(
           tooltip: s.rulebook,
           icon: const Icon(Icons.menu_book_outlined),

@@ -1,30 +1,7 @@
 # Avalon
 
-Avalon-szerű rejtett szerepes társasjáték 5–10 főre, egyetlen körbeadott telefonnal. Flutter webes alkalmazás, böngészőben fut, telepítés nélkül.
+A hidden-role party game for 5–10 players, played on a single phone that is passed around the table.
 
-- Szabályok és képernyők: [docs/avalon-szabalyok.md](docs/avalon-szabalyok.md)
-- Fejlesztési irányelvek: [CLAUDE.md](CLAUDE.md)
+The loyal servants of Arthur want the missions to succeed, while the minions of Mordred secretly sabotage them. Each round the leader proposes a team, everyone discusses and votes, and the chosen players secretly play success or fail cards. Good wins with three successful missions, unless the Assassin can still name Merlin at the end. Evil wins with three failed missions.
 
-## Futtatás fejlesztés közben
-
-```bash
-flutter run -d chrome
-```
-
-## Ellenőrzés
-
-```bash
-flutter analyze && flutter test
-```
-
-## Éles build
-
-```bash
-flutter build web --release --no-web-resources-cdn
-```
-
-Az eredmény a `build/web/` mappában van.
-
-## Közzététel
-
-Az oldal GitHub Pages-en fut: https://avalon.pixelpekseg.com. Minden `main` ágra történő push után a [deploy workflow](.github/workflows/deploy.yml) lefuttatja az ellenőrzéseket, buildel, és publikál.
+The app hands out the secret roles, keeps track of the missions and votes, and shuffles the mission cards so nobody knows who played which. It runs in the browser, with no installation or account needed, and is available in Hungarian, English and German.

@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kerekasztal/l10n/app_strings.dart';
+import 'package:kerekasztal/l10n/strings_de.dart';
 import 'package:kerekasztal/l10n/strings_en.dart';
 import 'package:kerekasztal/l10n/strings_hu.dart';
 import 'package:kerekasztal/models/game_options.dart';
@@ -149,6 +150,7 @@ void main() {
   const languages = <String, AppStrings>{
     'hu': HuStrings(),
     'en': EnStrings(),
+    'de': DeStrings(),
   };
 
   for (final MapEntry(key: code, value: s) in languages.entries) {
@@ -211,17 +213,29 @@ void main() {
 
   test('every language translates the same set of texts', () {
     final keys = allTexts(const HuStrings()).keys.toSet();
-    expect(allTexts(const EnStrings()).keys.toSet(), keys);
-    expect(const HuStrings().rulebookSections.length,
-        const EnStrings().rulebookSections.length);
+    for (final s in languages.values) {
+      expect(allTexts(s).keys.toSet(), keys, reason: s.languageName);
+      expect(
+          s.rulebookSections.length, const HuStrings().rulebookSections.length);
+    }
   });
 
   test('unknown languages fall back to English', () {
     expect(AppStrings.forLocale(const Locale('hu')), isA<HuStrings>());
-    expect(AppStrings.forLocale(const Locale('de')), isA<EnStrings>());
+    expect(AppStrings.forLocale(const Locale('de')), isA<DeStrings>());
+    expect(AppStrings.forLocale(const Locale('fr')), isA<EnStrings>());
   });
 
   test('languages differ from each other', () {
-    expect(const HuStrings().newGame, isNot(const EnStrings().newGame));
+    final newGames = {for (final s in languages.values) s.newGame};
+    expect(newGames, hasLength(languages.length));
+  });
+
+  test('every supported language has its own translation and name', () {
+    final names = {
+      for (final locale in AppStrings.supportedLocales)
+        AppStrings.forLocale(locale).languageName,
+    };
+    expect(names, hasLength(AppStrings.supportedLocales.length));
   });
 }

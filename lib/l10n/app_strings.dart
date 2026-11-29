@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import '../models/game_options.dart';
 import '../models/game_state.dart';
 import '../models/role.dart';
+import 'strings_de.dart';
 import 'strings_en.dart';
 import 'strings_hu.dart';
 
@@ -27,12 +28,18 @@ class RuleSection {
 abstract class AppStrings {
   const AppStrings();
 
-  static const List<Locale> supportedLocales = [Locale('hu'), Locale('en')];
+  static const List<Locale> supportedLocales = [
+    Locale('hu'),
+    Locale('en'),
+    Locale('de'),
+  ];
 
   static AppStrings forLocale(Locale locale) {
     switch (locale.languageCode) {
       case 'hu':
         return const HuStrings();
+      case 'de':
+        return const DeStrings();
       default:
         return const EnStrings();
     }

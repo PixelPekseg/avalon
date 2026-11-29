@@ -91,11 +91,17 @@ class ScreenTitle extends StatelessWidget {
       children: [
         Container(width: 3, height: 18, color: AppColors.crimson),
         const SizedBox(width: 10),
+        // Long titles shrink to fit next to the header buttons instead of
+        // being cut off.
         Flexible(
-          child: Text(
-            caps(text),
-            style: AppText.display(15, spacing: 4),
-            overflow: TextOverflow.ellipsis,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              caps(text),
+              maxLines: 1,
+              style: AppText.display(15, spacing: 4),
+            ),
           ),
         ),
       ],

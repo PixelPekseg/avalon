@@ -7,6 +7,7 @@ import '../theme/app_theme.dart';
 import '../widgets/app_scope.dart';
 import '../widgets/dark_scaffold.dart';
 import '../widgets/design.dart';
+import '../widgets/language_menu.dart';
 import 'game_screen.dart';
 import 'role_selection_screen.dart';
 import 'rulebook_screen.dart';
@@ -57,7 +58,7 @@ class HomeScreen extends StatelessWidget {
 
     return DarkScaffold(
       showBack: false,
-      actions: const [_LanguageMenu()],
+      actions: const [LanguageMenu()],
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 28),
@@ -164,43 +165,6 @@ class _Medallion extends StatelessWidget {
               child: Text(Suits.diamond, style: redStyle)),
         ],
       ),
-    );
-  }
-}
-
-class _LanguageMenu extends StatelessWidget {
-  const _LanguageMenu();
-
-  @override
-  Widget build(BuildContext context) {
-    final s = AppStrings.of(context);
-    final current = Localizations.localeOf(context).languageCode;
-    return PopupMenuButton<Locale>(
-      tooltip: s.language,
-      // The current language code in a thin frame instead of a globe icon.
-      child: Padding(
-        padding: const EdgeInsets.all(8),
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(10, 5, 8, 5),
-          decoration: BoxDecoration(
-            color: AppColors.panel.withValues(alpha: 0.6),
-            border: Border.all(color: AppColors.lineStrong),
-          ),
-          child: Text(
-            current.toUpperCase(),
-            style: AppText.display(13, color: AppColors.steelLight, spacing: 2),
-          ),
-        ),
-      ),
-      onSelected: (locale) => AppScope.read(context).setLocale(locale),
-      itemBuilder: (context) => [
-        for (final locale in AppStrings.supportedLocales)
-          CheckedPopupMenuItem<Locale>(
-            value: locale,
-            checked: locale.languageCode == current,
-            child: Text(AppStrings.forLocale(locale).languageName),
-          ),
-      ],
     );
   }
 }

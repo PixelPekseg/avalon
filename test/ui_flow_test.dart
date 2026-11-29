@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kerekasztal/app.dart';
+import 'package:kerekasztal/l10n/strings_de.dart';
 import 'package:kerekasztal/l10n/strings_en.dart';
 import 'package:kerekasztal/l10n/strings_hu.dart';
 import 'package:kerekasztal/models/game.dart';
@@ -322,6 +323,23 @@ void main() {
       await tester.pumpAndSettle();
       await tapText(tester, caps(s.proposeTeam));
       expect(find.text(caps(s.twoFailsNeeded)), findsOneWidget);
+    });
+
+    testWidgets('the language can be switched during the game', (tester) async {
+      final controller = await startOnBoard(tester);
+      await tapText(tester, caps(s.proposeTeam));
+      final phase = controller.game!.state.phase;
+
+      await tapText(tester, 'HU');
+      await tap(
+          tester,
+          find.widgetWithText(
+              CheckedPopupMenuItem<Locale>, const DeStrings().languageName));
+      expect(controller.locale, const Locale('de'));
+      expect(find.text(caps(const DeStrings().toVote)), findsOneWidget);
+      expect(find.text('DE'), findsOneWidget);
+      // The game itself is untouched.
+      expect(controller.game!.state.phase, phase);
     });
 
     testWidgets('undo, rulebook and quitting from the game menu',
