@@ -9,10 +9,14 @@ import 'strings_hu.dart';
 
 /// A titled section of the rulebook.
 class RuleSection {
-  const RuleSection(this.title, this.paragraphs);
+  const RuleSection(this.title, this.paragraphs, {this.sizeTable = false});
 
   final String title;
   final List<String> paragraphs;
+
+  /// Whether the table of team and mission sizes is shown before the
+  /// paragraphs. Its numbers come from the rule tables, not the translation.
+  final bool sizeTable;
 }
 
 /// Every user-facing text in the app. Each language implements this class, so
@@ -119,8 +123,11 @@ abstract class AppStrings {
   String rejections(int count, int max);
   String get rejectionsLabel;
   String get leaderTitle;
+
+  /// Board hint: how many players the next mission needs and what the
+  /// leader should do. [button] is the label of the propose-team button.
+  String boardInstruction(int teamSize, String leader, String button);
   String currentLeader(String name);
-  String get leaderOrder;
   String get proposeTeam;
   String get history;
 
@@ -152,6 +159,12 @@ abstract class AppStrings {
 
   // Mission result
   String get missionResultTitle;
+
+  /// Shown before the mission result, so the whole table looks at it.
+  String get showResultHint;
+
+  /// Button that starts revealing the mission cards.
+  String get showMissionResult;
   String resultSummary(int successes, int fails);
   String get missionSucceeded;
   String get missionFailed;
@@ -191,6 +204,17 @@ abstract class AppStrings {
 
   // Rulebook
   List<RuleSection> get rulebookSections;
+
+  // Column headers of the rulebook's size table.
+  String get sizeTablePlayers;
+  String get sizeTableGood;
+  String get sizeTableEvil;
+
+  /// Group header above the mission number columns.
+  String get sizeTableMissions;
+
+  /// Column header for mission [number] (1-based).
+  String sizeTableMission(int number);
 }
 
 class _Delegate extends LocalizationsDelegate<AppStrings> {

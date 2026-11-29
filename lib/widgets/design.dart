@@ -455,24 +455,30 @@ class SuitGem extends StatelessWidget {
 
 /// Bordered name tag, crimson for evil players and steel otherwise.
 class NameTag extends StatelessWidget {
-  const NameTag(this.name, {super.key, this.evil = false});
+  const NameTag(this.name, {super.key, this.evil = false, this.large = false});
 
   final String name;
   final bool evil;
+
+  /// Bigger tag for names a player must not miss (e.g. their secret info).
+  final bool large;
 
   @override
   Widget build(BuildContext context) {
     final color = evil ? AppColors.crimson : AppColors.steel;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: large
+          ? const EdgeInsets.symmetric(horizontal: 18, vertical: 10)
+          : const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        border: Border.all(color: color),
+        color: color.withValues(alpha: large ? 0.2 : 0.12),
+        border: Border.all(color: color, width: large ? 1.5 : 1),
       ),
       child: Text(
         name,
         style: AppText.display(
-          16,
+          large ? 22 : 16,
+          weight: large ? 600 : 400,
           color: evil ? AppColors.crimsonSoft : AppColors.steelLight,
           spacing: 1,
         ),

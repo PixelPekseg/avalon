@@ -66,16 +66,13 @@ class HuStrings extends AppStrings {
             'két nevet lát, és nem tudja, melyikük az igazi.',
         Role.loyalServant => 'Jó. Nincs különleges tudása, a nyomozásra és '
             'a szavazásra támaszkodik.',
-        Role.assassin => 'Gonosz. Ismeri a társait. Ha a jók megnyernek '
-            'három küldetést, megnevezi, szerinte ki Merlin. '
-            'Ha eltalálja, a gonoszok nyernek.',
-        Role.morgana => 'Gonosz. Ismeri a társait. Percival előtt '
-            'Merlinnek látszik.',
-        Role.mordred => 'Gonosz. Ismeri a társait. Merlin nem látja '
-            'gonosznak.',
+        Role.assassin => 'Gonosz. Ha a jók nyernének, megnevezi, szerinte ki '
+            'Merlin. Ha eltalálja, a gonoszok nyernek.',
+        Role.morgana => 'Gonosz. Percival előtt Merlinnek látszik.',
+        Role.mordred => 'Gonosz. Merlin nem látja gonosznak.',
         Role.oberon => 'Gonosz, de a többi gonosz nem tud róla, és ő sem '
             'ismeri őket. Merlin viszont látja.',
-        Role.minion => 'Gonosz. Egyszerű szolga, ismeri a társait.',
+        Role.minion => 'Gonosz. Egyszerű szolga, nincs különleges képessége.',
       };
 
   // Role selection
@@ -92,9 +89,7 @@ class HuStrings extends AppStrings {
   @override
   String get merlinAssassinPair => 'Merlin és az Orgyilkos';
   @override
-  String get merlinAssassinNote =>
-      'Csak együtt vehetők be. Nélkülük nincs merénylet: három sikeres '
-      'küldetés után a jók nyernek.';
+  String get merlinAssassinNote => 'Csak együtt vehetőek igénybe.';
   @override
   String get percivalNote => 'Merlin nélkül nem vehető be.';
   @override
@@ -162,7 +157,7 @@ class HuStrings extends AppStrings {
   @override
   String get hide => 'Elrejt';
   @override
-  String get passOn => 'Továbbad';
+  String get passOn => 'Megjegyeztem, továbbadom';
 
   // Role reveal
   @override
@@ -201,9 +196,11 @@ class HuStrings extends AppStrings {
   @override
   String get leaderTitle => 'Vezér';
   @override
-  String currentLeader(String name) => 'Vezér: $name';
+  String boardInstruction(int teamSize, String leader, String button) =>
+      'A következő küldetésre $teamSize embert kell küldenetek. $leader '
+      'jelölje ki őket, majd nyomjon a „$button” gombra.';
   @override
-  String get leaderOrder => 'Vezérsorrend';
+  String currentLeader(String name) => 'Vezér: $name';
   @override
   String get proposeTeam => 'Csapatjelölés';
   @override
@@ -226,8 +223,7 @@ class HuStrings extends AppStrings {
   String get voteTitle => 'Szavazás';
   @override
   String get voteInstructions =>
-      'Szavazzatok élőben, egyszerre, hüvelykujjal! Többség kell, '
-      'döntetlennél a csapat elutasítva.';
+      'Szavazzatok a csapatról!\n(Az elfogadáshoz többség kell.)';
   @override
   String get proposedTeam => 'A jelölt csapat';
   @override
@@ -264,6 +260,12 @@ class HuStrings extends AppStrings {
   @override
   String get missionResultTitle => 'A küldetés eredménye';
   @override
+  String get showResultHint =>
+      'Tartsd úgy a telefont, hogy mindenki lássa. Az eredmények sorrendjét '
+      'megkevertük.';
+  @override
+  String get showMissionResult => 'Küldetés eredménye';
+  @override
   String resultSummary(int successes, int fails) =>
       '$successes siker, $fails kudarc';
   @override
@@ -276,8 +278,8 @@ class HuStrings extends AppStrings {
   String get assassinationTitle => 'Merénylet';
   @override
   String get assassinationIntro =>
-      'A jók három küldetést nyertek. A gonoszok most felfedik magukat, '
-      'és megbeszélik, ki lehet Merlin.';
+      'A jók három küldetést nyertek. A gonoszok most felfedik magukat, de '
+      'már nem beszélhetnek: az Orgyilkosnak egyedül kell döntenie.';
   @override
   String get evilPlayersAre => 'A gonoszok:';
   @override
@@ -338,44 +340,61 @@ class HuStrings extends AppStrings {
 
   // Rulebook
   @override
+  String get sizeTablePlayers => 'Játékosok száma';
+  @override
+  String get sizeTableGood => 'Jó csapat';
+  @override
+  String get sizeTableEvil => 'Gonosz csapat';
+  @override
+  String get sizeTableMissions => 'Küldetések';
+  @override
+  String sizeTableMission(int number) => '$number.';
+  @override
   List<RuleSection> get rulebookSections => const [
         RuleSection('A játék lényege', [
-          '5–10 játékos, két csapat. A jók (Artúr hű lovagjai) azt akarják, '
-              'hogy a küldetések sikerüljenek, a gonoszok (Mordred szolgái) '
+          '5–10 játékos, két csapat. A jók (Artúr hű szolgái) azt akarják, '
+              'hogy a küldetések sikerüljenek, a gonoszok (Mordred csatlósai) '
               'titokban szabotálják őket.',
           'A gonoszok ismerik egymást, a jók nem tudják, ki kicsoda. Öt '
-              'küldetés van, és az a csapat nyer, amelyik előbb szerez hármat. '
+              'küldetés van: a jók nyernek, ha 3 küldetés sikeresen zárul, a '
+              'gonoszok, ha 3-at szabotálnak. '
               'A jóknak a végén még túl kell élniük a merényletet is.',
         ]),
+        RuleSection(
+          'Létszámok',
+          [
+            'Hány jó és hány gonosz van, és az 1–5. küldetésre hány játékost '
+                'kell küldeni.',
+            '* 7 vagy több játékosnál a 4. küldetés csak 2 kudarc lappal bukik '
+                'el.',
+          ],
+          sizeTable: true,
+        ),
         RuleSection('Csapatok', [
-          '5 fő: 3 jó, 2 gonosz · 6 fő: 4 jó, 2 gonosz · 7 fő: 4 jó, 3 gonosz '
-              '· 8 fő: 5 jó, 3 gonosz · 9 fő: 6 jó, 3 gonosz · '
-              '10 fő: 6 jó, 4 gonosz.',
-        ]),
-        RuleSection('Küldetések létszáma', [
-          '5 fő: 2, 3, 2, 3, 3 · 6 fő: 2, 3, 4, 3, 4 · 7 fő: 2, 3, 3, 4, 4 · '
-              '8–10 fő: 3, 4, 4, 5, 5.',
-          '7 vagy több játékosnál a 4. küldetés csak 2 kudarc lappal bukik el.',
+          'Artúr hű szolgái (jók): azt akarják, hogy a küldetések '
+              'sikerüljenek, de nem tudják, ki kicsoda. Aki nem kap különleges '
+              'szerepet, egyszerű hű szolga, nincs különleges tudása.',
+          'Mordred csatlósai (gonoszok): titokban szabotálják a küldetéseket, '
+              'és ismerik egymást (Oberont kivéve). Aki nem kap különleges '
+              'szerepet, egyszerű csatlós, nincs különleges képessége.',
         ]),
         RuleSection('Szerepek', [
-          'Merlin (jó, választható): tudja, kik a gonoszok (Mordredet '
-              'kivéve), de nem árulhatja el magát.',
-          'Percival (jó, választható, Merlin kell hozzá): látja, ki Merlin. '
-              'Ha Morgana is játékban van, két nevet lát.',
-          'Artúr hű szolgája (jó): nincs különleges tudása.',
-          'Orgyilkos (gonosz, Merlinnel együtt választható): a végén '
-              'megpróbálja kitalálni, ki Merlin.',
-          'Morgana (gonosz, választható, Percival kell hozzá): Percival előtt '
-              'Merlinnek látszik.',
-          'Mordred (gonosz, választható): Merlin nem látja gonosznak.',
-          'Oberon (gonosz, választható): a többi gonosz nem tud róla, és ő '
-              'sem ismeri őket. Merlin viszont látja.',
-          'Mordred csatlósa (gonosz): egyszerű gonosz, ismeri a társait.',
+          'Merlin (jó): tudja, kik a gonoszok (Mordredet kivéve), de nem '
+              'árulhatja el magát.',
+          'Percival (jó, Merlin kell hozzá): látja, ki Merlin. Ha Morgana is '
+              'játékban van, két nevet lát.',
+          'Orgyilkos (gonosz, csak Merlinnel együtt): a végén megpróbálja '
+              'kitalálni, ki Merlin.',
+          'Morgana (gonosz, Percival kell hozzá): Percival előtt Merlinnek '
+              'látszik.',
+          'Mordred (gonosz): Merlin nem látja gonosznak.',
+          'Oberon (gonosz): a többi gonosz nem tud róla, és ő sem ismeri '
+              'őket. Merlin viszont látja.',
         ]),
         RuleSection('Egy kör menete', [
-          '1. A vezér annyi játékost jelöl, amennyit a küldetés kér. Magát is '
-              'választhatja.',
-          '2. Vita: bárki bármit mondhat, és lehet hazudni.',
+          '1. A vezér megkapja a telefont. Annyi embert kell jelölnie a '
+              'küldetésre, ahányat az megkíván. Önmagát is jelölheti.',
+          '2. Vita: közösen megvitatjátok, hogy elfogadjátok-e a csapatot.',
           '3. Szavazás: mindenki egyszerre, nyíltan szavaz. Többség kell, '
               'döntetlennél a csapat elutasítva. Elutasításnál a vezérség '
               'továbbszáll. Öt egymás utáni elutasítás után a gonoszok nyernek. '
@@ -389,7 +408,8 @@ class HuStrings extends AppStrings {
           '3 bukott küldetés: a gonoszok nyernek.',
           '5 elutasított csapat egymás után: a gonoszok nyernek.',
           '3 sikeres küldetés: jön a merénylet. A gonoszok felfedik magukat, '
-              'megbeszélik, majd az Orgyilkos megnevez egy játékost. Ha '
+              'de már nem beszélhetnek: az Orgyilkos egyedül nevez meg egy '
+              'játékost. Ha '
               'eltalálja Merlint, a gonoszok nyernek, ha nem, a jók.',
           'Ha Merlin és az Orgyilkos nincs játékban, nincs merénylet: '
               '3 sikeres küldetés után a jók nyernek.',
@@ -397,8 +417,8 @@ class HuStrings extends AppStrings {
         RuleSection('Az app használata', [
           'A titkos információt (szerep, küldetéslap) mindig csak az nézze, '
               'akinek a nevét a képernyő mutatja. A gomb megérintése után '
-              'jelenik meg. Az „Elrejt” visszafordítja, a „Továbbad” a '
-              'következő játékosra lép.',
+              'jelenik meg. Az „Elrejt” visszafordítja, a „Megjegyeztem, '
+              'továbbadom” a következő játékosra lép.',
           'A küldetés után csak a siker és kudarc lapok száma látszik, az '
               'soha, hogy ki melyiket adta.',
           'A „Visszavonás” az utolsó nyilvános lépést vonja vissza. '

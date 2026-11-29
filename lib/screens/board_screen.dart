@@ -21,7 +21,6 @@ class BoardScreen extends StatelessWidget {
     final s = AppStrings.of(context);
     final state = game.state;
     final leader = state.currentLeader;
-    final next = state.nextLeader;
 
     return GameScaffold(
       title: s.boardTitle,
@@ -45,30 +44,26 @@ class BoardScreen extends StatelessWidget {
               ),
             ]),
           ),
-          const SizedBox(height: 14),
-          Text(caps(s.leaderOrder), style: AppText.kicker()),
-          const SizedBox(height: 6),
-          Wrap(
-            crossAxisAlignment: WrapCrossAlignment.center,
-            runSpacing: 4,
-            children: [
-              for (var i = 0; i < state.leaderOrder.length; i++) ...[
-                if (i > 0)
-                  const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 6),
-                    child: Text(Suits.diamond,
-                        style: TextStyle(
-                            fontSize: 9, color: AppColors.lineStrong)),
-                  ),
-                _LeaderName(
-                  name: state.playerNames[state.leaderOrder[i]],
-                  isCurrent: state.leaderOrder[i] == leader,
-                  isNext: state.leaderOrder[i] == next,
-                ),
-              ],
-            ],
-          ),
           const SizedBox(height: 12),
+          // What to do next, in plain words.
+          Container(
+            padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+            decoration: const BoxDecoration(
+              color: Color(0x14C3142F),
+              border: Border(
+                left: BorderSide(color: AppColors.crimson, width: 3),
+              ),
+            ),
+            child: Text(
+              s.boardInstruction(
+                game.requiredTeamSize,
+                state.playerNames[leader],
+                s.proposeTeam,
+              ),
+              style: AppText.body(17, color: AppColors.text),
+            ),
+          ),
+          const SizedBox(height: 16),
           ExpansionTile(
             tilePadding: EdgeInsets.zero,
             title: Text(caps(s.history),
@@ -82,40 +77,6 @@ class BoardScreen extends StatelessWidget {
         onPressed: () =>
             AppScope.read(context).act((g) => g.startTeamSelection()),
       ),
-    );
-  }
-}
-
-class _LeaderName extends StatelessWidget {
-  const _LeaderName({
-    required this.name,
-    required this.isCurrent,
-    required this.isNext,
-  });
-
-  final String name;
-  final bool isCurrent;
-  final bool isNext;
-
-  @override
-  Widget build(BuildContext context) {
-    final style = AppText.display(
-      15,
-      spacing: 1,
-      color: isCurrent
-          ? Colors.white
-          : isNext
-              ? AppColors.steelLight
-              : AppColors.muted,
-    );
-    return Container(
-      padding: const EdgeInsets.only(bottom: 2),
-      decoration: isCurrent
-          ? const BoxDecoration(
-              border: Border(
-                  bottom: BorderSide(color: AppColors.crimson, width: 2)))
-          : null,
-      child: Text(name, style: style),
     );
   }
 }

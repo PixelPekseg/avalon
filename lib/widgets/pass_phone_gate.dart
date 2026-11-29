@@ -93,8 +93,9 @@ class _PassPhoneGateState extends State<PassPhoneGate>
               Expanded(
                 child: LayoutBuilder(
                   builder: (context, constraints) {
-                    final cardHeight =
-                        (constraints.maxHeight * 0.6).clamp(260.0, 420.0);
+                    final cardHeight = (constraints.maxHeight *
+                            (widget.below == null ? 0.6 : 0.46))
+                        .clamp(240.0, 420.0);
                     return SingleChildScrollView(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 20, vertical: 12),

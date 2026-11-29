@@ -31,10 +31,15 @@ class RoleRevealScreen extends StatelessWidget {
         progress: s.revealProgress(player + 1, state.playerCount),
         revealedKicker: s.yourRole,
         cardFace: (context) => _RoleCard(role: role),
-        below: (context) => _Knowledge(game: game, player: player),
+        // Only when there is something to know, so the card can leave room
+        // for it on screen.
+        below: game.knowledgeFor(player).kind == KnowledgeKind.none
+            ? null
+            : (context) => _Knowledge(game: game, player: player),
         buttons: (context, hide) => Row(
           children: [
             Expanded(
+              flex: 2,
               child: SlantButton(
                 label: s.hide,
                 primary: false,
@@ -43,6 +48,7 @@ class RoleRevealScreen extends StatelessWidget {
             ),
             const SizedBox(width: 10),
             Expanded(
+              flex: 3,
               child: SlantButton(
                 label: s.passOn,
                 onPressed: () =>
@@ -151,20 +157,40 @@ class _Knowledge extends StatelessWidget {
     final namesAreEvil = knowledge.kind == KnowledgeKind.evilPlayers ||
         knowledge.kind == KnowledgeKind.evilTeammates;
 
-    return Column(
-      children: [
-        Kicker(title),
-        const SizedBox(height: 8),
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final p in knowledge.players)
-              NameTag(state.playerNames[p], evil: namesAreEvil),
+    final accent = namesAreEvil ? AppColors.crimson : AppColors.steelLight;
+
+    // A highlighted box, so the player does not forget to read it.
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: 0.08),
+        border: Border.all(color: accent.withValues(alpha: 0.8), width: 1.5),
+        boxShadow: [
+          BoxShadow(color: accent.withValues(alpha: 0.25), blurRadius: 18),
+        ],
+      ),
+      child: Column(
+        children: [
+          Text(
+            caps(title),
+            textAlign: TextAlign.center,
+            style: AppText.display(16, weight: 600, color: accent, spacing: 3),
+          ),
+          if (knowledge.players.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 10,
+              runSpacing: 10,
+              children: [
+                for (final p in knowledge.players)
+                  NameTag(state.playerNames[p],
+                      evil: namesAreEvil, large: true),
+              ],
+            ),
           ],
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

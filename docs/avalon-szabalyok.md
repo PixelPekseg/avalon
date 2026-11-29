@@ -2,7 +2,7 @@
 
 ## A játék lényege
 
-5–10 játékos, két csapat. A **Jók** (Artúr hű lovagjai) azt akarják, hogy a küldetések sikerüljenek, a **Gonoszok** (Mordred szolgái) titokban szabotálják őket. A gonoszok ismerik egymást, a jók nem tudják, ki kicsoda. Öt küldetés van, és az a csapat nyer, amelyik előbb szerez hármat. A jóknak a végén még túl kell élniük a merényletet is.
+5–10 játékos, két csapat. A **Jók** (Artúr hű lovagjai) azt akarják, hogy a küldetések sikerüljenek, a **Gonoszok** (Mordred szolgái) titokban szabotálják őket. A gonoszok ismerik egymást, a jók nem tudják, ki kicsoda. Öt küldetés van: a jók nyernek, ha 3 küldetés sikeresen zárul, a gonoszok, ha 3-at szabotálnak. A jóknak a végén még túl kell élniük a merényletet is.
 
 ## Csapatok létszáma
 
@@ -36,7 +36,7 @@
 - **Morgana** (opcionális, Percival kell hozzá): Percival előtt Merlinnek látszik.
 - **Mordred** (opcionális): Merlin nem látja gonosznak.
 - **Oberon** (opcionális): a többi gonosz nem tudja róla, hogy közéjük tartozik, és ő sem ismeri őket. Merlin viszont látja.
-- **Mordred csatlósa:** egyszerű gonosz, ismeri a társait.
+- **Mordred csatlósa:** egyszerű gonosz, nincs különleges képessége.
 
 Alapjáték: Merlin és Orgyilkos, a többiek egyszerű jók és gonoszok.
 
@@ -60,7 +60,7 @@ Függőségek:
 
 - **3 bukott küldetés:** a gonoszok nyernek.
 - **5 elutasított csapat egymás után:** a gonoszok nyernek.
-- **3 sikeres küldetés:** jön a **merénylet**. A gonoszok felfedik magukat, megbeszélik a dolgot, majd az Orgyilkos megnevez egy játékost. Ha eltalálja Merlint, a gonoszok nyernek, ha nem, a jók.
+- **3 sikeres küldetés:** jön a **merénylet**. A gonoszok felfedik magukat, de már nem beszélhetnek: az Orgyilkos egyedül nevez meg egy játékost. Ha eltalálja Merlint, a gonoszok nyernek, ha nem, a jók.
 - Ha Merlin és az Orgyilkos nincs játékban, nincs merénylet: **3 sikeres küldetés** után a jók azonnal nyernek.
 
 ---
@@ -95,7 +95,7 @@ Ez kiváltja a „mindenki csukja be a szemét” fázist.
 A köztes képernyő, ezt mindenki láthatja.
 
 - Az 5 küldetés körként jelenik meg a létszámmal és az eredménnyel.
-- Látszik az elutasítás-számláló (0/5), az aktuális vezér neve és a vezérsorrend (ki jön utána).
+- Látszik az elutasítás-számláló (0/5) és az aktuális vezér neve. A vezérsorrend titkos, nem látszik: mindig csak az adott kör vezére jelenik meg.
 
 ## 4. Csapatjelölés
 
@@ -112,13 +112,14 @@ A köztes képernyő, ezt mindenki láthatja.
 
 - A telefon csak a csapattagokhoz kerül, egymás után: „Add át: **Béla**” → Siker / Kudarc.
 - Jó karakternél a Kudarc gomb le van tiltva, de ezt csak az látja, akinél épp a telefon van.
+- Az utolsó lap után egy várakozó képernyő jön: „Tartsd úgy a telefont, hogy mindenki lássa. Az eredmények sorrendjét megkevertük.” A **Küldetés eredménye** gombra a megkevert lapok egyesével, 2 másodpercenként fordulnak fel.
 - Végül az app kiírja: „2 siker, 1 kudarc → a küldetés elbukott”. Azt nem mutatja meg, ki melyik lapot adta.
 
 ## 7. Merénylet
 
 Ha a jók megszerezték a 3 sikert, és az Orgyilkos játékban van:
 
-- A gonoszok felfedik magukat, megbeszélik, majd az Orgyilkos a telefonon kiválasztja, szerinte ki Merlin. Bármelyik játékost megnevezheti.
+- A gonoszok felfedik magukat, de már nem beszélhetnek: az Orgyilkosnak egyedül kell döntenie. A telefonon kiválasztja, szerinte ki Merlin. Bármelyik játékost megnevezheti.
 
 ## 8. Eredmény
 

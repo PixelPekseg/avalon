@@ -126,6 +126,9 @@ void main() {
       while (game().state.phase == GamePhase.mission) {
         await controller.act((g) => g.playCard(success: true));
       }
+      // A waiting view comes first; the cards turn only after the tap.
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(caps(s.showMissionResult)));
       await tester.pump();
       if (m == 0) {
         // "Next" stays disabled while the cards are still turning.

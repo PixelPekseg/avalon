@@ -29,7 +29,11 @@ class GameScreen extends StatelessWidget {
       GamePhase.teamVote => TeamVoteScreen(game: game),
       GamePhase.voteResult => VoteResultScreen(game: game),
       GamePhase.mission => MissionScreen(game: game),
-      GamePhase.missionResult => MissionResultScreen(game: game),
+      GamePhase.missionResult => MissionResultScreen(
+          // A fresh screen, with its waiting view, for every mission.
+          key: ValueKey(game.lastMission!.missionIndex),
+          game: game,
+        ),
       GamePhase.assassination => AssassinationScreen(game: game),
       GamePhase.gameOver => GameOverScreen(game: game),
     };

@@ -66,16 +66,13 @@ class EnStrings extends AppStrings {
             'game, sees two names and does not know which one is real.',
         Role.loyalServant => 'Good. Has no special knowledge and relies on '
             'deduction and voting.',
-        Role.assassin => 'Evil. Knows the other evil players. If good wins '
-            'three missions, names who they think Merlin is. A correct guess '
-            'wins the game for evil.',
-        Role.morgana => 'Evil. Knows the other evil players. Appears as '
-            'Merlin to Percival.',
-        Role.mordred => 'Evil. Knows the other evil players. Hidden from '
-            'Merlin.',
+        Role.assassin => 'Evil. If good is about to win, names who they think '
+            'Merlin is. A correct guess wins the game for evil.',
+        Role.morgana => 'Evil. Appears as Merlin to Percival.',
+        Role.mordred => 'Evil. Hidden from Merlin.',
         Role.oberon => 'Evil, but the other evil players do not know him and '
             'he does not know them. Merlin can see him.',
-        Role.minion => 'Evil. A plain minion who knows the other evil players.',
+        Role.minion => 'Evil. A plain minion with no special ability.',
       };
 
   // Role selection
@@ -92,9 +89,7 @@ class EnStrings extends AppStrings {
   @override
   String get merlinAssassinPair => 'Merlin and the Assassin';
   @override
-  String get merlinAssassinNote =>
-      'Only together. Without them there is no assassination: three '
-      'successful missions win the game for good.';
+  String get merlinAssassinNote => 'Only available together.';
   @override
   String get percivalNote => 'Needs Merlin.';
   @override
@@ -162,7 +157,7 @@ class EnStrings extends AppStrings {
   @override
   String get hide => 'Hide';
   @override
-  String get passOn => 'Pass on';
+  String get passOn => 'Got it, pass it on';
 
   // Role reveal
   @override
@@ -201,9 +196,11 @@ class EnStrings extends AppStrings {
   @override
   String get leaderTitle => 'Leader';
   @override
-  String currentLeader(String name) => 'Leader: $name';
+  String boardInstruction(int teamSize, String leader, String button) =>
+      'The next mission needs $teamSize players. $leader picks them, then '
+      'taps “$button”.';
   @override
-  String get leaderOrder => 'Leader order';
+  String currentLeader(String name) => 'Leader: $name';
   @override
   String get proposeTeam => 'Propose a team';
   @override
@@ -226,8 +223,7 @@ class EnStrings extends AppStrings {
   String get voteTitle => 'Vote';
   @override
   String get voteInstructions =>
-      'Vote live, all at once, thumbs up or down! A majority is needed; a tie '
-      'rejects the team.';
+      'Vote on the team!\n(It needs a majority to pass.)';
   @override
   String get proposedTeam => 'Proposed team';
   @override
@@ -265,6 +261,11 @@ class EnStrings extends AppStrings {
   @override
   String get missionResultTitle => 'Mission result';
   @override
+  String get showResultHint =>
+      'Hold the phone so everyone can see it. The results are shuffled.';
+  @override
+  String get showMissionResult => 'Mission result';
+  @override
   String resultSummary(int successes, int fails) =>
       '$successes ${successes == 1 ? 'success' : 'successes'}, '
       '$fails ${fails == 1 ? 'fail' : 'fails'}';
@@ -278,8 +279,8 @@ class EnStrings extends AppStrings {
   String get assassinationTitle => 'Assassination';
   @override
   String get assassinationIntro =>
-      'Good has won three missions. The evil players now reveal themselves '
-      'and discuss who Merlin might be.';
+      'Good has won three missions. The evil players now reveal themselves, '
+      'but may no longer talk: the Assassin must decide alone.';
   @override
   String get evilPlayersAre => 'The evil players:';
   @override
@@ -340,44 +341,60 @@ class EnStrings extends AppStrings {
 
   // Rulebook
   @override
+  String get sizeTablePlayers => 'Number of players';
+  @override
+  String get sizeTableGood => 'Good team';
+  @override
+  String get sizeTableEvil => 'Evil team';
+  @override
+  String get sizeTableMissions => 'Missions';
+  @override
+  String sizeTableMission(int number) => '$number.';
+  @override
   List<RuleSection> get rulebookSections => const [
         RuleSection('The idea', [
-          '5–10 players in two teams. Good (the loyal knights of Arthur) wants '
-              'the missions to succeed; evil (the servants of Mordred) secretly '
-              'sabotages them.',
+          '5–10 players in two teams. Good (the Loyal Servants of Arthur) '
+              'wants the missions to succeed; evil (the Minions of Mordred) '
+              'secretly sabotages them.',
           'The evil players know each other; the good players do not know who '
-              'is who. There are five missions, and the first team to win '
-              'three takes the game. Good must also survive the assassination '
-              'at the end.',
+              'is who. There are five missions: good wins if 3 missions '
+              'succeed, evil wins if they sabotage 3. Good must also survive '
+              'the assassination at the end.',
         ]),
+        RuleSection(
+          'Player counts',
+          [
+            'How many good and evil players there are, and how many players '
+                'go on missions 1–5.',
+            '* With 7 or more players the 4th mission fails only with 2 fail '
+                'cards.',
+          ],
+          sizeTable: true,
+        ),
         RuleSection('Teams', [
-          '5 players: 3 good, 2 evil · 6: 4 good, 2 evil · 7: 4 good, 3 evil · '
-              '8: 5 good, 3 evil · 9: 6 good, 3 evil · 10: 6 good, 4 evil.',
-        ]),
-        RuleSection('Mission team sizes', [
-          '5 players: 2, 3, 2, 3, 3 · 6: 2, 3, 4, 3, 4 · 7: 2, 3, 3, 4, 4 · '
-              '8–10: 3, 4, 4, 5, 5.',
-          'With 7 or more players the 4th mission fails only with 2 fail cards.',
+          'Loyal Servants of Arthur (good): want the missions to succeed but '
+              'do not know who is who. Anyone without a special role is a '
+              'plain servant with no special knowledge.',
+          'Minions of Mordred (evil): secretly sabotage the missions and know '
+              'each other (except Oberon). Anyone without a special role is a '
+              'plain minion with no special ability.',
         ]),
         RuleSection('Roles', [
-          'Merlin (good, optional): knows the evil players (except Mordred) '
-              'but must not give himself away.',
-          'Percival (good, optional, needs Merlin): knows who Merlin is. If '
-              'Morgana is in the game, sees two names.',
-          'Loyal Servant of Arthur (good): no special knowledge.',
-          'Assassin (evil, optional together with Merlin): tries to find '
-              'Merlin at the end.',
-          'Morgana (evil, optional, needs Percival): appears as Merlin to '
-              'Percival.',
-          'Mordred (evil, optional): hidden from Merlin.',
-          'Oberon (evil, optional): unknown to the other evil players and does '
-              'not know them. Merlin can see him.',
-          'Minion of Mordred (evil): a plain evil player who knows the others.',
+          'Merlin (good): knows the evil players (except Mordred) but must not '
+              'give himself away.',
+          'Percival (good, needs Merlin): knows who Merlin is. If Morgana is '
+              'in the game, sees two names.',
+          'Assassin (evil, only together with Merlin): tries to find Merlin at '
+              'the end.',
+          'Morgana (evil, needs Percival): appears as Merlin to Percival.',
+          'Mordred (evil): hidden from Merlin.',
+          'Oberon (evil): unknown to the other evil players and does not know '
+              'them. Merlin can see him.',
         ]),
         RuleSection('A round', [
-          '1. The leader chooses as many players as the mission needs, '
-              'possibly including themselves.',
-          '2. Discussion: anyone can say anything, and lying is allowed.',
+          '1. The leader gets the phone and must choose as many players as '
+              'the mission needs. They may choose themselves.',
+          '2. Discussion: together you discuss whether to accept the team.',
           '3. Vote: everyone votes openly at the same time. A majority is '
               'needed; a tie rejects the team. On a rejection the lead passes '
               'on. After five rejections in a row evil wins. An approved team '
@@ -391,15 +408,16 @@ class EnStrings extends AppStrings {
           '3 failed missions: evil wins.',
           '5 rejected teams in a row: evil wins.',
           '3 successful missions: the assassination follows. The evil players '
-              'reveal themselves and discuss, then the Assassin names one '
-              'player. If it is Merlin, evil wins; otherwise good wins.',
+              'reveal themselves but may no longer talk; the Assassin alone '
+              'names one player. If it is Merlin, evil wins; otherwise good wins.',
           'Without Merlin and the Assassin there is no assassination: three '
               'successful missions win the game for good.',
         ]),
         RuleSection('Using the app', [
           'Secret information (role, mission card) is only for the player whose '
               'name is on the screen. It appears after tapping the button and '
-              '“Hide” turns it back over, “Pass on” moves to the next player.',
+              '“Hide” turns it back over, “Got it, pass it on” moves to the '
+              'next player.',
           'After a mission only the number of success and fail cards is shown, '
               'never who played which.',
           '“Undo” reverts the last public step. There is no undo after a '

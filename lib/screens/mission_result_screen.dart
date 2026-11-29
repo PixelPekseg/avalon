@@ -12,7 +12,8 @@ import '../widgets/mission_track.dart';
 
 /// Shows only how many success and fail cards were played, never by whom.
 ///
-/// The cards are shuffled and turned over one by one for suspense. The order
+/// First a waiting view asks to hold the phone so everyone can see it. Then
+/// the cards are shuffled and turned over one by one for suspense. The order
 /// is random on every showing, so it carries no information about who played
 /// which card.
 class MissionResultScreen extends StatefulWidget {
@@ -27,7 +28,7 @@ class MissionResultScreen extends StatefulWidget {
 class _MissionResultScreenState extends State<MissionResultScreen>
     with SingleTickerProviderStateMixin {
   static const _lead = 800; // ms before the first card turns
-  static const _perCard = 1400; // ms between two cards
+  static const _perCard = 2000; // ms between two cards
   static const _turn = 600; // ms one card takes to turn
   static const _verdict = 700; // ms for the verdict to fade in
 
@@ -48,11 +49,17 @@ class _MissionResultScreenState extends State<MissionResultScreen>
     _reveal = AnimationController(
       vsync: this,
       duration: Duration(milliseconds: _totalMs),
-    )
-      ..addStatusListener((status) {
+    )..addStatusListener((status) {
         if (status == AnimationStatus.completed) setState(() {});
-      })
-      ..forward();
+      });
+  }
+
+  /// Whether the players asked to see the result.
+  bool _started = false;
+
+  void _start() {
+    setState(() => _started = true);
+    _reveal.forward();
   }
 
   @override
@@ -83,6 +90,32 @@ class _MissionResultScreenState extends State<MissionResultScreen>
     final s = AppStrings.of(context);
     final result = widget.game.lastMission!;
     final done = _reveal.isCompleted;
+
+    if (!_started) {
+      return GameScaffold(
+        title: s.missionResultTitle,
+        body: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Kicker(s.missionTitle(result.missionIndex + 1)),
+                const SizedBox(height: 28),
+                const SuitGem(label: '?', size: 92),
+                const SizedBox(height: 32),
+                Text(
+                  s.showResultHint,
+                  textAlign: TextAlign.center,
+                  style: AppText.body(19, color: AppColors.text),
+                ),
+              ],
+            ),
+          ),
+        ),
+        bottom: SlantButton(label: s.showMissionResult, onPressed: _start),
+      );
+    }
 
     return GameScaffold(
       title: s.missionResultTitle,
