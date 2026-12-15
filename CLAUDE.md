@@ -1,9 +1,9 @@
-# Avalon – Avalon-szerű társasjáték webes alkalmazásként
+# False Crown – titkos szerepes társasjáték webes alkalmazásként
 
 ## A projekt
 - Flutter webes alkalmazás (Dart), csak web platform: nincs iOS- vagy Android-projekt. Telefonos böngészőben fut, egy telefonon, amit a játékosok körbeadnak.
-- A kód és a csomag neve (`kerekasztal`) belső név; a felhasználó „Avalon” néven látja.
-- A teljes szabályrendszer és a képernyők sorrendje: `docs/avalon-szabalyok.md`. Ez az elsődleges specifikáció, ettől ne térj el egyeztetés nélkül.
+- A kód és a csomag neve (`kerekasztal`) belső név; a felhasználó minden nyelven „False Crown” néven látja (a nevet nem fordítjuk). Az „Avalon” név csak a webes leírás egy mondatában szerepelhet.
+- A teljes szabályrendszer és a képernyők sorrendje: `docs/false-crown-szabalyok.md`. Ez az elsődleges specifikáció, ettől ne térj el egyeztetés nélkül.
 - A Tó Úrnője kiegészítés NEM része a játéknak.
 - Az app statikus fájlokként van kiszolgálva: GitHub Pages, https://pixelpekseg.github.io/avalon/ (saját domain nélkül; a `web/index.html` canonical linkje, a `web/sitemap.xml` és a `web/robots.txt` erre a címre mutat). A `main` ágra pusholva a `.github/workflows/deploy.yml` automatikusan buildel és publikál. Betöltés után nincs szerver és nincs hálózati kommunikáció, minden a böngészőben fut.
 

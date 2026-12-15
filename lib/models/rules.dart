@@ -1,4 +1,4 @@
-/// Rule tables from docs/avalon-szabalyok.md.
+/// Rule tables from docs/false-crown-szabalyok.md.
 library;
 
 const int minPlayers = 5;

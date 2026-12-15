@@ -1,4 +1,4 @@
-# Avalon – szabályok és játékmenet
+# False Crown – szabályok és játékmenet
 
 ## A játék lényege
 

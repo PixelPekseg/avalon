@@ -1,6 +1,6 @@
 # Builds the web app and publishes it to GitHub Pages on every push to main.
-# The base href follows the Pages setup: "/" with the custom domain
-# (avalon.pixelpekseg.com, set in Settings → Pages), "/avalon/" without it.
+# The base href follows the Pages setup: "/<repository name>/", or "/" if a
+# custom domain is set in Settings → Pages.
 name: Deploy to GitHub Pages
 
 on:

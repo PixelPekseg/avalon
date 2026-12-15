@@ -1,4 +1,4 @@
-# Avalon
+# False Crown
 
 A hidden-role party game for 5–10 players, played on a single phone that is passed around the table.
 

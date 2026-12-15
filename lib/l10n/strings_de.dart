@@ -11,7 +11,7 @@ class DeStrings extends AppStrings {
 
   // General
   @override
-  String get appTitle => 'Avalon';
+  String get appTitle => 'False Crown';
   @override
   String get next => 'Weiter';
   @override
